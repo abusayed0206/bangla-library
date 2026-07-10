@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা লাইব্রেরি</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+  <script type="module" src="/src/main.ts" defer></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Connectivity Badge -->
+    <div id="connectivity-badge" class="badge">Checking connection...</div>
+    
+    <!-- Setup Screen (First Run) -->
+    <div id="setup-screen" class="screen hidden">
+      <h1>বাংলা লাইব্রেরি</h1>
+      <p>Setting up your library for the first time...</p>
+      <div id="setup-progress" class="hidden">
+        <p>Syncing catalog...</p>
+      </div>
+      <div id="setup-error" class="hidden">
+        <p>Connect to the internet to set up your library for the first time.</p>
+        <button id="retry-btn">Retry</button>
+      </div>
+    </div>
+
+    <!-- Main Library Screen -->
+    <div id="library-screen" class="screen hidden">
+      <header>
+        <h1>বাংলা লাইব্রেরি</h1>
+        <nav>
+          <button id="nav-all">All Books</button>
+          <button id="nav-authors">Authors</button>
+          <button id="nav-categories">Categories</button>
+          <button id="nav-settings">⚙️ Settings</button>
+          <input type="search" id="search-input" placeholder="Search..." />
+        </nav>
+      </header>
+      
+      <main id="book-list">
+        <!-- Rendered books go here -->
+      </main>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen hidden">
+      <header>
+        <h1>Settings</h1>
+        <nav>
+          <button id="settings-back">← Back to Library</button>
+        </nav>
+      </header>
+      <main class="settings-content">
+        <div class="setting-group">
+          <label for="global-theme">App Theme</label>
+          <select id="global-theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="sepia">Sepia</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="global-font">Reader Font</label>
+          <select id="global-font">
+            <option value="sans-serif">Sans Serif</option>
+            <option value="serif">Serif</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="global-font-size">Reader Font Size</label>
+          <input type="range" id="global-font-size" min="80" max="200" value="100" />
+          <span id="global-font-size-val">100%</span>
+        </div>
+        <hr/>
+        <div class="setting-group">
+          <label>Catalog Updates</label>
+          <button id="btn-check-updates">Check for Updates</button>
+          <span id="update-status" style="margin-top: 5px; font-size: 0.9em;"></span>
+        </div>
+        <hr/>
+        <div class="setting-group">
+          <label>Storage Management</label>
+          <p>Cache size: <span id="cache-size-val">Calculating...</span></p>
+          <button id="btn-clear-cache" style="margin-bottom: 10px;">Clear Downloaded Books</button>
+          
+          <button id="btn-download-all">Download Full Catalog</button>
+          <div id="download-all-progress-container" class="hidden" style="margin-top: 10px;">
+            <progress id="download-all-progress" value="0" max="100" style="width: 100%;"></progress>
+            <p id="download-all-text" style="font-size: 0.9em; text-align: center;">0 / 0 downloaded</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Reader Screen (epub.js) -->
+    <div id="reader-screen" class="screen hidden">
+      <header id="reader-toolbar">
+        <button id="reader-back">← Back</button>
+        <h2 id="reader-title" class="truncate">Book Title</h2>
+        <div class="reader-controls">
+          <button id="btn-share" title="Share/Export">📤 Share</button>
+          <button id="btn-bookmark" title="Add Bookmark">🔖 Bookmark</button>
+          <button id="btn-bookmarks-list" title="View Bookmarks">📑 List</button>
+        </div>
+      </header>
+      
+      <!-- Loading / Download Overlay -->
+      <div id="reader-loading" class="overlay hidden">
+        <div class="loading-box">
+          <p id="reader-loading-text">Loading...</p>
+          <div id="reader-progress-container" class="hidden">
+            <progress id="reader-progress-bar" value="0" max="100"></progress>
+            <span id="reader-progress-percent">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="bookmarks-panel" class="overlay hidden">
+        <div class="bookmarks-box">
+          <h3>Bookmarks</h3>
+          <ul id="bookmarks-list"></ul>
+          <button id="close-bookmarks">Close</button>
+        </div>
+      </div>
+
+      <!-- Export Modal -->
+      <div id="export-modal" class="overlay hidden">
+        <div class="bookmarks-box" style="height: auto;">
+          <h3>Share & Export</h3>
+          <p>This book is licensed under <strong>CC BY-SA 3.0</strong>. Always provide attribution when sharing.</p>
+          <button id="btn-copy-attribution">Copy Attribution Text</button>
+          <hr/>
+          <h4>Export Book</h4>
+          <button class="btn-export" data-format="epub-3">Export EPUB</button>
+          <button class="btn-export" data-format="pdf">Export PDF</button>
+          <button class="btn-export" data-format="mobi">Export MOBI</button>
+          <button class="btn-export" data-format="txt">Export TXT</button>
+          <hr/>
+          <button id="close-export">Close</button>
+        </div>
+      </div>
+
+      <div id="viewer"></div>
+      
+      <div id="reader-footer">
+        <button id="reader-prev">←</button>
+        <span id="reader-location"></span>
+        <button id="reader-next">→</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
