@@ -41,6 +41,9 @@ jobs:
         with:
           args: --bundles nsis
 
+      - name: Install Tauri CLI for Windows Bundle
+        run: cargo install tauri-cli --version "^2.0.0" --locked
+
       - name: Build Store MSIX Bundle
         run: npm run tauri:windows:build
 
