@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Bangla Library",
+  "productName": "বাংলা লাইব্রেরি",
   "version": "0.1.0",
   "identifier": "abusayed.dev.BanglaLibrary",
   "build": {
