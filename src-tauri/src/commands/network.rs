@@ -4,13 +4,14 @@ use std::time::Duration;
 #[tauri::command]
 pub async fn check_internet() -> Result<bool, String> {
     let client = Client::builder()
-        .timeout(Duration::from_secs(3))
+        .timeout(Duration::from_secs(5))
+        .user_agent("BanglaLibrary/1.0")
         .build()
         .map_err(|e| e.to_string())?;
 
-    // We do a HEAD request to the manifest to check for reachability
+    // We do a GET request to the manifest to check for reachability
     let response = client
-        .head("https://bdlit.sayed.app/catalog/manifest.json")
+        .get("https://bdlit.sayed.app/catalog/manifest.json")
         .send()
         .await;
 

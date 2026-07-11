@@ -16,6 +16,7 @@ pub struct SyncSummary {
 pub async fn sync_catalog(db_conn: State<'_, Mutex<Connection>>) -> Result<SyncSummary, String> {
     let client = Client::builder()
         .timeout(Duration::from_secs(30))
+        .user_agent("BanglaLibrary/1.0")
         .build()
         .map_err(|e| e.to_string())?;
 
@@ -33,7 +34,7 @@ pub async fn sync_catalog(db_conn: State<'_, Mutex<Connection>>) -> Result<SyncS
 
     // Check local catalog_meta to see if we need to sync
     let needs_sync = {
-        let mut conn = db_conn.lock().unwrap();
+        let conn = db_conn.lock().unwrap();
         let local_generated_at: Result<String, _> = conn.query_row(
             "SELECT generated_at FROM catalog_meta WHERE id = 1",
             [],

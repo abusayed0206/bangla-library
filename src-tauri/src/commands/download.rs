@@ -5,7 +5,7 @@ use std::fs::{self, File};
 use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Mutex;
-use tauri::{AppHandle, Emitter, Manager, State};
+use tauri::{AppHandle, Emitter, State};
 
 #[derive(Clone, serde::Serialize)]
 pub struct DownloadProgress {
@@ -41,7 +41,11 @@ pub async fn download_book(
         download_url_template.replace("{format}", &format)
     };
 
-    let client = Client::new();
+    let client = Client::builder()
+        .timeout(std::time::Duration::from_secs(30))
+        .user_agent("BanglaLibrary/1.0")
+        .build()
+        .map_err(|e| e.to_string())?;
     let mut response = client
         .get(&download_url)
         .send()
@@ -149,7 +153,11 @@ pub async fn export_book(
         download_url_template.replace("{format}", &format)
     };
 
-    let client = Client::new();
+    let client = Client::builder()
+        .timeout(std::time::Duration::from_secs(30))
+        .user_agent("BanglaLibrary/1.0")
+        .build()
+        .map_err(|e| e.to_string())?;
     let response = client
         .get(&download_url)
         .send()

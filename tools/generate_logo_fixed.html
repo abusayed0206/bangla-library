@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face {
+      font-family: 'Ekush';
+      src: url('../src/fonts/Ekush-Regular.ttf');
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .logo {
+      width: 1024px;
+      height: 1024px;
+      background: #0B3624;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    /* Gold Star (Outer) */
+    .star-gold-1, .star-gold-2 {
+      position: absolute;
+      width: 760px;
+      height: 760px;
+      background: #C39A3A;
+      border-radius: 85px;
+    }
+    .star-gold-2 {
+      transform: rotate(45deg);
+    }
+
+    /* Red Star (Inner) */
+    .star-red-1, .star-red-2 {
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      background: #A72E27;
+      border-radius: 70px;
+    }
+    .star-red-2 {
+      transform: rotate(45deg);
+    }
+
+    /* White Inner Circle - Made larger to fit text */
+    .circle-white {
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border: 15px solid #FFFFFF;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    /* Text Container */
+    .text-container {
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Ekush', sans-serif;
+      text-align: center;
+      line-height: 1.1;
+      width: 650px;
+    }
+
+    .line1 {
+      font-size: 160px;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+    
+    .line2 {
+      font-size: 160px;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo" id="logo">
+    <div class="star-gold-1"></div>
+    <div class="star-gold-2"></div>
+    <div class="star-red-1"></div>
+    <div class="star-red-2"></div>
+    <div class="circle-white"></div>
+    <div class="text-container">
+      <div class="line1">বাংলা</div>
+      <div class="line2">লাইব্রেরি</div>
+    </div>
+  </div>
+</body>
+</html>

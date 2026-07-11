@@ -24,7 +24,7 @@ pub fn get_books(db_conn: State<'_, Mutex<Connection>>) -> Result<Vec<BookListIt
          FROM books b
          LEFT JOIN reading_progress rp ON b.id = rp.book_id
          WHERE b.removed_from_catalog = 0 OR b.removed_from_catalog IS NULL
-         ORDER BY b.title ASC",
+         ORDER BY rp.updated_at DESC, b.title ASC",
         )
         .map_err(|e| e.to_string())?;
 
@@ -98,7 +98,7 @@ pub fn save_reading_progress(
         "INSERT INTO reading_progress (book_id, cfi, percent, sha256_at_save, updated_at)
          VALUES (?1, ?2, ?3, ?4, datetime('now'))
          ON CONFLICT(book_id) DO UPDATE SET
-         cfi=excluded.cfi, percent=excluded.percent, sha256_at_save=excluded.sha256_at_save, updated_at=datetime('now')",
+         cfi=excluded.cfi, percent=COALESCE(excluded.percent, reading_progress.percent), sha256_at_save=excluded.sha256_at_save, updated_at=datetime('now')",
         rusqlite::params![book_id, cfi, percent, sha256],
     ).map_err(|e| e.to_string())?;
 
@@ -337,6 +337,51 @@ pub fn get_bookmarks(
                 cfi: row.get(2)?,
                 label: row.get(3)?,
                 created_at: row.get(4)?,
+            })
+        })
+        .map_err(|e| e.to_string())?;
+
+    let mut bookmarks = Vec::new();
+    for b in bookmark_iter {
+        bookmarks.push(b.map_err(|e| e.to_string())?);
+    }
+
+    Ok(bookmarks)
+}
+
+#[derive(Serialize)]
+pub struct GlobalBookmarkItem {
+    pub id: i64,
+    pub book_id: String,
+    pub book_title: String,
+    pub cfi: String,
+    pub label: Option<String>,
+    pub created_at: String,
+}
+
+#[tauri::command]
+pub fn get_all_bookmarks(
+    db_conn: State<'_, Mutex<Connection>>,
+) -> Result<Vec<GlobalBookmarkItem>, String> {
+    let conn = db_conn.lock().unwrap();
+    let mut stmt = conn
+        .prepare(
+            "SELECT bm.id, bm.book_id, b.title, bm.cfi, bm.label, bm.created_at
+         FROM bookmarks bm
+         JOIN books b ON bm.book_id = b.id
+         ORDER BY bm.created_at DESC",
+        )
+        .map_err(|e| e.to_string())?;
+
+    let bookmark_iter = stmt
+        .query_map([], |row| {
+            Ok(GlobalBookmarkItem {
+                id: row.get(0)?,
+                book_id: row.get(1)?,
+                book_title: row.get(2)?,
+                cfi: row.get(3)?,
+                label: row.get(4)?,
+                created_at: row.get(5)?,
             })
         })
         .map_err(|e| e.to_string())?;

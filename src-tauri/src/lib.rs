@@ -30,6 +30,7 @@ pub fn run() {
             commands::db::get_reading_progress,
             commands::db::save_reading_progress,
             commands::db::get_bookmarks,
+            commands::db::get_all_bookmarks,
             commands::db::add_bookmark,
             commands::db::delete_bookmark,
             commands::db::get_setting,

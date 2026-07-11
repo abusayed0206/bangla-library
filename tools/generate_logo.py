@@ -30,17 +30,17 @@ def generate_logos(font_path):
         
         # Draw text "বাং"
         try:
-            # We just write a short letter "বাং" (Bang) for the logo since full name is too long for icon
-            font = ImageFont.truetype(font_path, int(size * 0.4))
-            text = "বাং"
-            # Get bounding box
-            bbox = draw.textbbox((0, 0), text, font=font)
+            # Render two lines of text
+            font = ImageFont.truetype(font_path, int(size * 0.2))
+            text = "বাংলা\nলাইব্রেরি"
+            # Get bounding box for multiline text
+            bbox = draw.multiline_textbbox((0, 0), text, font=font, align="center")
             w = bbox[2] - bbox[0]
             h = bbox[3] - bbox[1]
             
             x = (size - w) / 2
             y = (size - h) / 2
-            draw.text((x, y - (size * 0.1)), text, font=font, fill=text_color)
+            draw.multiline_text((x, y), text, font=font, fill=text_color, align="center")
         except Exception as e:
             print(f"Warning: Could not render text for size {size}: {e}")
             

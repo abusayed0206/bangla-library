@@ -1,4 +1,4 @@
-use rbook::{prelude::*, Epub};
+use rbook::Epub;
 use std::path::PathBuf;
 use tauri::http::{Request, Response, StatusCode};
 
