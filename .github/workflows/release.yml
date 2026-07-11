@@ -34,6 +34,14 @@ jobs:
       - name: Install Frontend Dependencies
         run: npm install
 
+      - name: Patch tauri-windows-bundle
+        shell: pwsh
+        run: |
+          $file = "node_modules/@choochmeque/tauri-windows-bundle/dist/cli.js"
+          $content = Get-Content $file -Raw
+          $content = $content -replace '\.replace\(/\\s\+/g, ''''\)', ''
+          Set-Content -Path $file -Value $content -Encoding UTF8
+
       - name: Build Tauri App
         uses: tauri-apps/tauri-action@v0
         env:
