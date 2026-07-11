@@ -49,7 +49,7 @@ jobs:
         shell: pwsh
         run: |
           $nsisPath = Get-ChildItem -Path src-tauri/target/release/bundle/nsis/*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          $msixPath = Get-ChildItem -Path src-tauri/target/msix/*.msixbundle -ErrorAction SilentlyContinue | Select-Object -First 1
+          $msixPath = Get-ChildItem -Path src-tauri/target/msix/* -Include *.msixbundle,*.msix -ErrorAction SilentlyContinue | Select-Object -First 1
           
           if ($nsisPath) { echo "NSIS_FILE=$($nsisPath.FullName)" >> $env:GITHUB_ENV }
           if ($msixPath) { echo "MSIX_FILE=$($msixPath.FullName)" >> $env:GITHUB_ENV }

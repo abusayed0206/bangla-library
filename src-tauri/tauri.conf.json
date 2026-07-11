@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "বাংলা লাইব্রেরি",
+  "productName": "Bangla Library",
   "version": "0.1.0",
   "identifier": "abusayed.dev.BanglaLibrary",
   "build": {
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "বাংলা লাইব্রেরি",
+        "title": "L বাংলা লাইব্রেরি",
         "width": 800,
         "height": 600
       }
@@ -40,7 +40,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "publisher": "Sayed",
+    "publisher": "CN=8EA73F0A-0DC1-449F-A896-493A34649C49",
     "shortDescription": "Bangla Library",
     "windows": {
       "certificateThumbprint": null,
