@@ -39,7 +39,7 @@ jobs:
         run: |
           $file = "node_modules/@choochmeque/tauri-windows-bundle/dist/cli.js"
           $content = Get-Content $file -Raw
-          $content = $content -replace '\.replace\(/\\s\+/g, ''''\)', ''
+          $content = $content.Replace('return `${config.displayName.replace(/\s+/g, '''')}.exe`;', 'return "bangla-library.exe";')
           Set-Content -Path $file -Value $content -Encoding UTF8
 
       - name: Build Tauri App
