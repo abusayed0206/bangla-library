@@ -145,7 +145,7 @@ const shadow = host.attachShadow({ mode: 'open' });
 const own = new CSSStyleSheet();
 own.replaceSync(`
   :host { display: block; }
-  .chapter { padding-bottom: 5rem; text-align: start; line-height: var(--line); overflow-x: clip; }
+  .chapter { padding-bottom: 5rem; text-align: start; line-height: var(--line); overflow-x: clip; overflow-wrap: break-word; }
   :host(.paged) { overflow: clip; overflow-clip-margin: 0; height: 100%; }
   :host(.paged) .chapter { box-sizing: border-box; height: 100%; padding: 0; overflow: visible; columns: var(--columns) auto; column-gap: ${GAP}px; column-fill: auto; will-change: transform; orphans: 2; widows: 2; }
   :host(.paged) .chapter img { max-height: 88vh; max-height: calc(100dvh - 6.5rem - var(--safe-top) - var(--safe-bottom)); object-fit: contain; }
