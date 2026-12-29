@@ -1,8 +1,7 @@
 // Runs the pages in Safari, which has the same engine as the Mac app. The app itself has no WebDriver on a Mac.
 // The Rust side is the stand-in from src/dev.ts, so this tests the reader and not the downloads.
 // Usage: node qa/safari_smoke.mjs <screenshot prefix>
-import { spawn } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
 import { checkApp } from "./checks.mjs";
 
 const [prefix] = process.argv.slice(2);
@@ -30,7 +29,11 @@ try {
   await call("POST", `${session}/url`, { url: "http://127.0.0.1:1420/index.html" });
   await checkApp({
     js: (expression) => call("POST", `${session}/execute/sync`, { script: `return (${expression})`, args: [] }),
-    shot: async (name) => writeFileSync(`${prefix}-${name}.png`, Buffer.from(await call("GET", `${session}/screenshot`), "base64")),
+    // The whole screen: the pictures from Safari itself are empty on GitHub's Macs
+    shot: async (name) => {
+      await sleep(1500);
+      execFileSync("screencapture", ["-x", `${prefix}-${name}.png`]);
+    },
   });
   await call("DELETE", session);
   console.log("The pages work in Safari");

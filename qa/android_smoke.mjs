@@ -197,8 +197,10 @@ const ask = (expression) =>
 await until("the library offers to continue, offline", 60, () => ask(`${library} && ${has("#continue", "ভূপ্রদক্ষিণ")} && document.documentElement.dataset.theme === "night"`));
 await ask(`document.querySelector("#continue a").click()`);
 await until("the saved place, offline", 60, () => ask(`${chapter}?.textContent.length > 200 && ${has("#chapter-name", "চতুর্থ পরিচ্ছেদ")}`));
-await sleep(2000);
+await until("the app in front after a restart", 15, inFront);
+await sleep(5000); // the emulator paints it late
 shot("7-offline");
+if (!inFront()) throw new Error("The app went to the background by itself");
 second.close();
 console.log("Android app works");
 process.exit(0);
