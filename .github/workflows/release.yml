@@ -73,7 +73,10 @@ jobs:
             throw "The Store package has the name $($manifest.Package.Properties.DisplayName)"
           }
           New-Item -ItemType Directory out | Out-Null
-          $nsis + $store | Copy-Item -Destination out
+          $nsis | Copy-Item -Destination out
+          # GitHub removes Bangla letters from file names
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          $store | Copy-Item -Destination "out/Bangla-Library_${version}_x64.msixbundle"
           Copy-Item "$($nsis[0].FullName).sig" out
       - uses: actions/upload-artifact@v7
         with:
