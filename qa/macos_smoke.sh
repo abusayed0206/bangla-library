@@ -27,10 +27,19 @@ shot 1-library "$2"
 
 osascript -e 'tell application "Bangla Library" to quit'
 sleep 3
-# A place and a book in the folder of the app: the library must offer to continue. The reader has its own test, qa/safari_smoke.mjs
+# A place and a book in the folder of the app: the library must offer to continue.
 curl -sSfL -o "$data/cache/epubs/868164.epub" https://bdlit.sayed.app/books/868164.epub
 sqlite3 "$data/bangla-library.sqlite3" "INSERT INTO place (book_id, progress, cfi, updated_at) VALUES ('868164', 0.42, 'epubcfi(/6/36[c14_80_dine_bhupradaksina_prathama_khanda_caturddasa_pariccheda]!/4/2)', 1);"
 open "$app"
 sleep 10
 shot 2-continue "$2"
+# A click on the book under "continue reading", to see the reader itself. Look at the picture.
+osascript -e 'tell application "System Events" to tell process "Bangla Library"
+  set frontmost to true
+  set {x, y} to position of window 1
+  set {w, h} to size of window 1
+  click at {x + 200, y + 330}
+end tell' || echo "::warning::This Mac does not allow clicks: there is no picture of the reader"
+sleep 8
+shot 3-reader "$2"
 echo "macOS app works"
