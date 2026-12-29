@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://bangla-library.sayed.app"><b>Read in your browser</b></a> ·
-  <a href="https://apps.microsoft.com/detail/9NJ4LPWFW5RR"><b>Get it for Windows</b></a>
+  <a href="https://github.com/abusayed0206/bangla-library/releases/latest"><b>Download the app</b></a>
 </p>
 
 <p align="center">
@@ -33,12 +33,18 @@ Read Rabindranath Tagore, Bankim Chandra Chattopadhyay, Sarat Chandra Chattopadh
 | Device | How to get it |
 |---|---|
 | Any device | [Read in the browser](https://bangla-library.sayed.app), nothing to install |
-| Windows 10 and 11 | [Microsoft Store](https://apps.microsoft.com/detail/9NJ4LPWFW5RR) |
-| Android, Linux and macOS | Coming with version 0.2 |
+| Windows 10 and 11 | [Installer (`.exe`)](https://github.com/abusayed0206/bangla-library/releases/latest), or the [Microsoft Store](https://apps.microsoft.com/detail/9NJ4LPWFW5RR) |
+| Android 7 and later | [`.apk` file](https://github.com/abusayed0206/bangla-library/releases/latest) |
+| Linux | [`.AppImage`, `.deb` or `.rpm`](https://github.com/abusayed0206/bangla-library/releases/latest) |
+| macOS 13.3 and later | [`.dmg`, for Apple Silicon (`aarch64`) or Intel (`x64`)](https://github.com/abusayed0206/bangla-library/releases/latest) |
 
-Version 0.2 is a new app, with the design and features on this page. It is being tested now. The Microsoft Store has version 0.1 until then.
+The Microsoft Store still has the older version 0.1 until Microsoft has approved the new one. The app is not on Google Play yet.
 
-## What you can do in version 0.2
+- **Windows** may say that it does not know the installer. Choose **More info**, then **Run anyway**.
+- **Mac:** try to open the app once. Then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
+- **Android** asks you to allow installing apps from your browser.
+
+## What you can do
 
 - **Read your way.** Scroll, or turn one or two pages at a time. Choose from nine Bangla fonts, any text size, and day, paper or night colours.
 - **Pick up where you stopped.** The app remembers your place in every book, and you can name your bookmarks.

@@ -15,7 +15,7 @@ For the maintainer.
 | All | `latest.json` for the updater, `SHA256SUMS.txt` |
 
 4. Upload the `.msixbundle` in Partner Center and the `.aab` in Play Console. See [the store checklists](listings/README.md).
-5. Update **Get the app** in the README. After 0.2.0 it should link to the downloads for Android, Linux and macOS, with a note on opening the Mac app: it is not notarized by Apple, so people try to open it once and then choose **Open Anyway** in **System Settings > Privacy & Security**.
+5. When the Microsoft Store or Google Play has the new version, update **Get the app** in the README.
 
 ## Updater
 
