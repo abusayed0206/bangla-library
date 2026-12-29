@@ -36,8 +36,11 @@ mkdirSync(out, { recursive: true });
 adb("shell", "settings", "put", "global", "hide_error_dialogs", "1");
 // Android's WebView uses the fonts of Google Play services, and Android closes an app together with a service
 // it uses. On a fresh emulator Play services often restart. Only on an emulator: a real phone needs them.
-if (adb("get-serialno").toString().startsWith("emulator-"))
+if (adb("get-serialno").toString().startsWith("emulator-")) {
+  // Other apps then complain in pop-ups, which would bring back the status bar and lie over the page
+  adb("shell", "settings", "put", "global", "heads_up_notifications_enabled", "0");
   adb("shell", "pm", "disable-user", "--user", "0", "com.google.android.gms");
+}
 adb("install", "-r", apk);
 adb("shell", "am", "start", "-W", "-n", `${APP}/.MainActivity`);
 
