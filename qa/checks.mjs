@@ -64,10 +64,10 @@ export async function checkApp({ js, shot }) {
 
   await js(click("input[name=layout][value=two]"));
   await until("page view", 10, `${chapter}.style.transform.startsWith("translate3d")`);
-  const before = await js(`${chapter}.style.transform`);
-  await js(click("#next"));
-  await until("the next page", 10, `${chapter}.style.transform !== ${JSON.stringify(before)}`);
+  // The window changes just after the page: the reader must not go back to the page before
+  await js(`(document.querySelector("#next").click(), document.querySelector("main").style.paddingInline = "3rem", true)`);
   await sleep(600);
+  await until("the next page", 10, `${chapter}.style.transform.startsWith("translate3d(-")`);
   await until("text on that page", 5, `(() => { const box = document.querySelector("#content").getBoundingClientRect(); return [...${chapter}.querySelectorAll("p")].some((p) => [...p.getClientRects()].some((r) => r.left >= box.left - 2 && r.right <= box.right + 2 && r.height > 10)); })()`);
   await shot("4-pages");
   await js(click("input[name=layout][value=scroll]"));

@@ -124,8 +124,17 @@ function measure() {
 function goTo(target: number, animate = true) {
   page = Math.min(pages - 1, Math.max(0, target));
   const chapter = sections()[0];
-  chapter.style.transition = animate ? 'transform .28s cubic-bezier(.2, .7, .3, 1)' : 'none';
-  chapter.style.transform = `translate3d(${-page * step}px, 0, 0)`;
+  const from = getComputedStyle(chapter).transform;
+  const to = `translate3d(${-page * step}px, 0, 0)`;
+  chapter.style.transition = 'none';
+  chapter.style.transform = to;
+  // Before the page slides: during that, the old page is still on the screen
+  place = capture();
+  if (!animate) return;
+  chapter.style.transform = from;
+  chapter.getBoundingClientRect(); // so that the browser starts from there
+  chapter.style.transition = 'transform .28s cubic-bezier(.2, .7, .3, 1)';
+  chapter.style.transform = to;
 }
 
 function turnPage(by: 1 | -1) {
@@ -261,7 +270,6 @@ function position() {
 
 let saving = 0;
 function moved() {
-  if (paged()) place = capture();
   const { index, progress } = position();
   chapterName.textContent = epub.chapters[index].title;
   bar.style.transform = `scaleX(${progress})`;
@@ -310,6 +318,7 @@ addEventListener(
 );
 addEventListener('pagehide', save);
 // Android hides its status bar while a book is open
+window.SystemBars?.reading(true);
 addEventListener('pageshow', () => window.SystemBars?.reading(true));
 addEventListener('pagehide', () => window.SystemBars?.reading(false));
 document.addEventListener('visibilitychange', () => document.hidden && save());
