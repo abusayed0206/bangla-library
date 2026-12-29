@@ -118,9 +118,9 @@ await until("the library", 120, () => js(library));
 await sleep(4000); // the emulator paints it late
 shot("1-library");
 await fits("The library");
-const top = await js(`document.querySelector(".site-name").getBoundingClientRect().top * devicePixelRatio`);
-console.log(`    the name starts at ${top}px`);
-if (top < 60) throw new Error("The name of the app is under the status bar");
+const top = await js(`document.querySelector("#q").getBoundingClientRect().top * devicePixelRatio`);
+console.log(`    the search starts at ${top}px`);
+if (top < 60) throw new Error("The search is under the status bar");
 await strip("The library");
 
 await js(`(document.querySelector("#q").value = "tagore", document.querySelector("#q").dispatchEvent(new Event("input")))`);

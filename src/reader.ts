@@ -382,7 +382,12 @@ $('previous').addEventListener('click', () => epub && turnPage(-1));
 new ResizeObserver(() => {
   applySettings();
   if (epub && paged() && sections().length) {
-    reveal(place);
+    if (place?.el.isConnected) reveal(place);
+    else {
+      // Too little text on this page to know the place by
+      measure();
+      goTo(page, false);
+    }
     moved();
   }
 }).observe(host);

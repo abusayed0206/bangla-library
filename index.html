@@ -10,18 +10,15 @@
   </head>
   <body>
     <header class="top wrap">
-      <a class="site-name" href="index.html">বাংলা লাইব্রেরি</a>
       <span id="offline" hidden>অফলাইন</span>
       <nav aria-label="প্রধান"><a href="index.html" aria-current="page">বই</a><a href="marks.html">বুকমার্ক</a><a href="settings.html">সেটিংস</a></nav>
+      <form id="search" role="search">
+        <label for="q" class="sr">বই বা লেখক খুঁজুন</label>
+        <input id="q" type="search" placeholder="বই বা লেখক খুঁজুন, বাংলা বা English" autocomplete="off" enterkeyhint="search" />
+      </form>
     </header>
     <main class="wrap">
-      <div class="intro">
-        <h1>পুরোনো বাংলা বই, আসল প্রচ্ছদে</h1>
-        <form id="search" role="search">
-          <label for="q">বই বা লেখক খুঁজুন</label>
-          <input id="q" type="search" placeholder="বাংলা বা English" autocomplete="off" enterkeyhint="search" />
-        </form>
-      </div>
+      <h1 class="sr">বই</h1>
       <section id="continue" hidden>
         <h2>পড়া চালিয়ে যান</h2>
         <ul></ul>

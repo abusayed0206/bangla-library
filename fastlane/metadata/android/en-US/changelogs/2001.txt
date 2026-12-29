@@ -1,0 +1,4 @@
+- New logo
+- The library opens straight to your books and the search
+- A page stays in place when the screen turns during a page turn
+- Nearly empty pages line up again after the screen changes

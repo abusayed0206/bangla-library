@@ -2,7 +2,7 @@
 # Creates the Android project in src-tauri/gen/android. It holds nothing hand-written, so it is not committed.
 set -e
 npm run tauri -- android init --ci
-npm run tauri -- icon src-tauri/icons/icon.png
+npm run tauri -- icon src-tauri/icons/app-icon.json
 # F-Droid rejects the dependency list that Gradle encrypts for Google.
 cat >> src-tauri/gen/android/app/build.gradle.kts <<'E'
 

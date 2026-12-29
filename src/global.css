@@ -71,15 +71,16 @@ button, input, select { font: inherit; color: inherit; }
 .wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
 [hidden] { display: none !important; }
 header.top { display: flex; align-items: center; gap: .5rem 1.5rem; padding-block: calc(.9rem + var(--safe-top)) .9rem; }
-.site-name { font-size: 1.5rem; font-weight: 700; text-decoration: none; }
-header.top nav { display: flex; gap: .25rem; margin-left: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* No name here: the window and the phone show it already. */
+header.top nav { display: flex; gap: .25rem; margin-left: -.9rem; }
 header.top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 4px; color: var(--ink); text-decoration: none; }
 header.top nav a:hover { background: var(--hover); }
 header.top nav a[aria-current] { font-weight: 600; box-shadow: inset 0 -3px var(--green); border-radius: 0; }
 #offline { padding: .15rem .6rem; border-radius: 4px; background: var(--hover); font-size: .9375rem; }
 main { padding-bottom: 4rem; }
 @media (max-width: 699px) {
-  header.top nav { position: fixed; inset: auto 0 0; z-index: 3; justify-content: space-around; padding: .25rem .5rem calc(.25rem + var(--safe-bottom)); background: var(--paper); border-top: 1px solid var(--hover); }
+  header.top nav { margin: 0; position: fixed; inset: auto 0 0; z-index: 3; justify-content: space-around; padding: .25rem .5rem calc(.25rem + var(--safe-bottom)); background: var(--paper); border-top: 1px solid var(--hover); }
   main { padding-bottom: calc(6rem + var(--safe-bottom)); }
 }
 
@@ -123,20 +124,18 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 .toast { position: fixed; inset: auto 1rem calc(5.5rem + var(--safe-bottom)); z-index: 5; width: fit-content; max-width: 32rem; margin: 0 auto; padding: .8rem 1.2rem; border-radius: 4px; background: var(--ink); color: var(--ground); }
 
 /* library */
-.intro { display: flex; flex-wrap: wrap; gap: 1.25rem 3.5rem; align-items: end; padding-top: .5rem; }
-.intro h1 { flex: 1 1 24rem; max-width: 100%; font-size: clamp(1.75rem, 4.2vw, 2.6rem); }
-.intro form { flex: 1 1 20rem; }
-.intro label { display: block; margin-bottom: .3rem; }
-.intro input { width: 100%; height: 56px; padding: 0 1.1rem; font-size: 1.125rem; border: 2px solid var(--green); }
+#search { flex: 0 1 30rem; margin-left: auto; }
+#search input { width: 100%; height: 48px; padding: 0 1rem; border: 2px solid var(--green); }
+@media (max-width: 699px) { header.top:has(#search) { flex-wrap: wrap; } #search { flex: 1 0 100%; } #search input { height: 52px; } }
 input::placeholder { color: var(--muted); opacity: 1; }
-#continue { margin-top: 1.75rem; }
+#continue { margin: .75rem 0 1.5rem; }
 #continue h2 { font-size: 1.25rem; margin-bottom: .6rem; }
 #continue ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .75rem; list-style: none; padding: 0; }
 #continue a { display: block; padding: .8rem 1.1rem; background: var(--paper); border-radius: 4px; text-decoration: none; color: var(--ink); }
 #continue a:hover { color: var(--red); }
 #continue strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #continue span { font-size: .9375rem; color: var(--muted); }
-.kinds { display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin-top: 1.5rem; }
+.kinds { display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin-top: .75rem; }
 .kinds button { min-height: 44px; padding: 0 .9rem; border: 0; border-radius: 4px; background: none; cursor: pointer; white-space: nowrap; }
 .kinds button:hover { background: var(--hover); }
 .kinds button[aria-pressed='true'] { background: var(--action); color: #fff; }

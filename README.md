@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/library.webp" alt="The library on a computer: book covers, search, and the book you were reading" width="800">
+  <img src="docs/images/library.webp" alt="The library on a computer: book covers and search" width="800">
 </p>
 
 Read Rabindranath Tagore, Bankim Chandra Chattopadhyay, Sarat Chandra Chattopadhyay and more than 270 other authors: novels, stories, poems, plays, travel and crime. Volunteers of [Bengali Wikisource](https://bn.wikisource.org) typed and proofread every book, and new ones arrive every month.
@@ -53,12 +53,12 @@ The Microsoft Store still has the older version 0.1 until Microsoft has approved
 - **Read without internet.** Download one book or the whole library, or save a book as an EPUB file for another reader.
 
 <p align="center">
-  <img src="docs/images/two-pages.webp" alt="A book open at two pages in night colours" width="800">
+  <img src="docs/images/two-pages.webp" alt="A book open at two pages" width="800">
 </p>
 <p align="center">
   <img src="docs/images/phone-library.webp" alt="The library on a phone" width="240">
-  <img src="docs/images/phone-book.webp" alt="The first page of a book on a phone" width="240">
-  <img src="docs/images/phone-night.webp" alt="Reading at night on a phone" width="240">
+  <img src="docs/images/phone-book.webp" alt="A book on a phone, before you start reading" width="240">
+  <img src="docs/images/phone-paper.webp" alt="Reading on a phone in paper colours" width="240">
 </p>
 
 ## Questions

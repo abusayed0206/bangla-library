@@ -17,7 +17,7 @@ const EMPTY = { q: "", kind: -1, decade: "", author: "", proofread: "", only: fa
 type State = typeof EMPTY & { count: number; y: number };
 const KEY = "library";
 const kept: Partial<State> = JSON.parse(sessionStorage.getItem(KEY) ?? "{}");
-// Coming back from a book shows the same list at the same place. The name in the header starts over.
+// Coming back from a book shows the same list at the same place..
 const isBack = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward";
 const wanted = new URLSearchParams(location.search).get("author");
 const state: State = { ...EMPTY, count: PAGE_SIZE, y: 0, ...(isBack ? kept : {}), ...(wanted && !isBack ? { author: wanted } : {}) };

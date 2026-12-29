@@ -32,6 +32,9 @@ export async function takeScreens({ js, shot }) {
   await shot("2-book");
   await open("read.html?id=868164");
   await until("the reader", text);
+  await click("#open-toc");
+  await click("#toc button[data-index='4']");
+  await until("a chapter", `document.querySelector("#chapter-name").textContent.includes("চতুর্থ")`);
   await click("input[name=layout][value=two]");
   await sleep(1500);
   await shot("3-two-pages");
