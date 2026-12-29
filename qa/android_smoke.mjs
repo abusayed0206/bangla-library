@@ -93,12 +93,13 @@ const strip = async (where) => {
 };
 const statusBar = () => !/type=statusBars[^\n]*visible=false/.test(adb("shell", "dumpsys", "window", "displays").toString());
 // At the end of a page, its last line must be above the bar with the pages
-const ends = async (where) => {
-  await js(`scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" })`);
-  await sleep(500);
-  const hidden = await js(`document.querySelector("main").lastElementChild.getBoundingClientRect().bottom - document.querySelector("header.top nav").getBoundingClientRect().top`);
-  if (hidden > 0) throw new Error(`The end of ${where} is ${hidden}px behind the bottom bar`);
-};
+const ends = (where) =>
+  // Again and again, because a page grows while its chapters load
+  until(`the end of ${where} above the bottom bar`, 20, async () => {
+    await js(`scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" })`);
+    await sleep(500);
+    return js(`document.querySelector("main").lastElementChild.getBoundingClientRect().bottom <= document.querySelector("header.top nav").getBoundingClientRect().top`);
+  });
 const count = (selector) => `document.querySelectorAll(${JSON.stringify(selector)}).length`;
 const back = () => adb("shell", "input", "keyevent", "KEYCODE_BACK");
 const fits = async (where) => {
@@ -182,6 +183,7 @@ await sleep(1000);
 back();
 await until("the book after Back from the reader", 30, () => js(onPage("book.html")));
 await until("the status bar again", 10, statusBar);
+await until("the chapters again", 30, () => js(`${count(".chapters a")} > 20`));
 await ends("a book");
 back();
 await until("the library after Back", 30, () => js(`!${onPage("book.html")} && ${library}`));
