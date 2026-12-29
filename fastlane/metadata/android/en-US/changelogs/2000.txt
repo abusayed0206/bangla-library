@@ -1,0 +1,6 @@
+The first version for Android.
+
+- More than 650 classic Bangla books
+- Scrolling or page view, nine fonts, three colour themes
+- Bookmarks, and your place in every book
+- Read offline after a download

@@ -1,0 +1,97 @@
+/* A font file is only downloaded when the reader chooses it. */
+@font-face { font-family: Kalpurush; src: url('/fonts/kalpurush.ttf'); font-display: swap; }
+@font-face { font-family: Ekush; src: url('/fonts/Ekush-Regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Anek Bangla'; src: url('/fonts/AnekBangla_Condensed-Medium.ttf'); font-display: swap; }
+@font-face { font-family: Bornomala; src: url('/fonts/Bornomala-Regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Bangla Kolom'; src: url('/fonts/Bangla_Kolom_Regular-04-09-2012.ttf'); font-display: swap; }
+@font-face { font-family: Bornopata; src: url('/fonts/Bornopata-Regular.ttf'); font-display: swap; }
+@font-face { font-family: Bangla; src: url('/fonts/Bangla.ttf'); font-display: swap; }
+@font-face { font-family: 'BCC Purno'; src: url('/fonts/BCC%20Purno%20Black%20Color.ttf'); font-display: swap; }
+
+:root { --page: #fbfcfb; --text: #17241d; --quiet: #55675d; --panel: #e6ece7; --link: #00533b; --art: none; }
+:root[data-theme='paper'] { --page: #efe3c8; --text: #33281a; --quiet: #655439; --panel: #e2d3b2; --link: #7a2a12; }
+:root[data-theme='night'] { --page: #101714; --text: #cbd5ce; --quiet: #93a39a; --panel: #1d2924; --link: #7fd0ae; --art: invert(1); }
+html.paged { overflow: hidden; }
+html, body { background: var(--page); color: var(--text); }
+
+
+#reader { --font: 'Noto Serif Bengali'; --size: 21px; --line: 1.9; }
+#reader { --measure: 40rem; }
+#reader[data-width='medium'] { --measure: 56rem; }
+#reader[data-width='full'] { --measure: 100%; }
+main { max-width: var(--measure); min-height: 100vh; margin: 0 auto; padding: 6.5rem 1.35rem 5rem; }
+#content { font-size: var(--size); }
+#previous, #next { display: none; }
+.paged main { position: relative; height: 100dvh; min-height: 0; padding-block: 4.25rem 2.5rem; }
+/* With the bars hidden, the text takes their space too. */
+.paged.quiet main { padding-block: 1.25rem; }
+.paged #content { touch-action: pan-y pinch-zoom; }
+.paged #earlier, .paged #done, .paged #end { display: none; }
+#settings .big-screen { display: none; }
+@media (min-width: 800px) {
+  #settings label.big-screen { display: inline; }
+  #settings fieldset.big-screen { display: flex; }
+  .paged main { max-width: calc(var(--measure) + 9rem); padding-inline: 4.5rem; }
+  .paged[style*='--columns: 2'] main { max-width: none; padding-inline: 2rem; }
+  .paged #previous, .paged #next { position: absolute; top: calc(50% - 40px); z-index: 1; display: inline-flex; width: 52px; height: 80px; color: var(--quiet); }
+  .paged[style*='--columns: 2'] :is(#previous, #next) { display: none; }
+  /* Two pages always fill the screen. */
+  .paged[style*='--columns: 2'] #settings fieldset.width { display: none; }
+  #previous { left: .5rem; }
+  #next { right: .5rem; }
+}
+.note { margin: 3rem 0; text-align: center; color: var(--quiet); }
+.note p + p { margin-top: 1.25rem; }
+
+header, footer { position: fixed; inset-inline: 0; z-index: 2; background: var(--page); transition: transform .2s ease; }
+header { top: 0; display: flex; align-items: center; gap: .5rem; padding: .35rem max(.5rem, env(safe-area-inset-right)) .35rem max(.5rem, env(safe-area-inset-left)); padding-top: max(.35rem, env(safe-area-inset-top)); border-bottom: 1px solid var(--panel); }
+.quiet header { transform: translateY(-100%); }
+.quiet footer { transform: translateY(100%); }
+/* Full screen always keeps one slim row of controls and the progress line. */
+#reader.full :is(header, footer) { transform: none; padding-block: 0; border: 0; }
+.full #chapter-name { display: none; }
+#reader.full.paged main { padding-block: 3rem 1.75rem; }
+.where { flex: 1; min-width: 0; line-height: 1.35; }
+.where > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.where strong { font-weight: 600; }
+.where span { font-size: .875rem; color: var(--quiet); }
+
+button:not(.button, .plain, .outline, .go), .icon { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .85rem; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; white-space: nowrap; }
+.icon { padding: 0; }
+button:not(.button, .plain, .outline, .go):hover, .icon:hover { background: var(--panel); color: inherit; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline-color: var(--link); outline-offset: 1px; }
+#earlier { display: flex; margin: 0 auto 2.5rem; background: var(--panel); }
+
+footer { bottom: 0; display: flex; align-items: center; gap: 1rem; padding: .4rem 1.35rem max(.4rem, env(safe-area-inset-bottom)); font-size: .875rem; color: var(--quiet); }
+.track { flex: 1; height: 3px; background: var(--panel); }
+#bar { height: 100%; background: var(--link); transform: scaleX(0); transform-origin: left; }
+
+#toc { width: min(24rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--page); color: var(--text); }
+.sheet { min-height: 100%; padding: 0 .75rem 2rem; }
+.sheet-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: .5rem .25rem .5rem .75rem; background: var(--page); }
+.sheet h2 { font-size: 1.25rem; }
+.sheet ol { list-style: none; padding: 0; }
+.sheet ol button { display: block; width: 100%; min-height: 44px; padding: .6rem .75rem; border: 0; border-radius: 4px; background: none; color: inherit; text-align: start; cursor: pointer; }
+.sheet ol button:hover { background: var(--panel); }
+.sheet ol button[aria-current] { background: var(--panel); font-weight: 600; }
+
+#settings, #marks { width: min(25rem, calc(100vw - 1rem)); max-height: calc(100dvh - 5rem); margin: calc(4rem + env(safe-area-inset-top)) max(.5rem, env(safe-area-inset-right)) auto auto; padding: .75rem 1.1rem; border: 1px solid var(--quiet); border-radius: 6px; background: var(--page); color: var(--text); }
+#marks h2 { font-size: 1.25rem; }
+#mark-form { display: grid; gap: .6rem; margin: .75rem 0 1rem; }
+#mark-form input { width: 100%; height: 48px; padding: 0 .8rem; }
+#mark-form .button { justify-self: start; }
+#settings::backdrop { background: none; }
+.row { display: flex; align-items: center; gap: .25rem; min-height: 56px; margin: 0; padding: 0; border: 0; }
+.row > span:first-child { flex: 1; }
+legend { float: left; flex: 1; padding: 0; }
+fieldset label { cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset label span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border-radius: 4px; }
+fieldset label span:hover { background: var(--panel); }
+fieldset input:checked + span { background: var(--link); color: var(--page); }
+fieldset input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+output { min-width: 2.2rem; text-align: center; }
+#smaller, #larger { background: var(--panel); font-size: 1.25rem; }
+select { height: 44px; max-width: 12rem; padding: 0 .5rem; border: 1px solid var(--quiet); border-radius: 4px; background: var(--page); color: inherit; }
+@media (prefers-reduced-motion: reduce) { header, footer { transition: none; } }

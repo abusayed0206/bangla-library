@@ -1,46 +1,53 @@
-pub mod commands;
-pub mod db;
-pub mod epub_server;
-pub mod models;
+mod commands;
+mod error;
+mod net;
+mod store;
 
-use std::sync::Mutex;
-use tauri::Manager;
+use std::path::PathBuf;
+use store::Library;
+use tauri::{AppHandle, Manager, WebviewWindowBuilder};
+
+/// Version 0.1 kept its data here on Windows, and people have their books and bookmarks in it.
+#[cfg(windows)]
+fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
+    Ok(app.path().data_dir()?.join("bangla-library"))
+}
+
+#[cfg(not(windows))]
+fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
+    app.path().app_data_dir()
+}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let db_conn = db::init_db().expect("Failed to initialize database");
-
     tauri::Builder::default()
-        .plugin(tauri_plugin_dialog::init())
-        .manage(Mutex::new(db_conn))
         .plugin(tauri_plugin_opener::init())
-        .register_uri_scheme_protocol("epub", |app, request| {
-            let app_data_dir = app.app_handle().path().app_data_dir().unwrap_or_default();
-            epub_server::handle_epub_request(app_data_dir, request)
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
+        .setup(|app| {
+            app.manage(Library::open(data_folder(app.handle())?)?);
+            // "create": false in tauri.conf.json: a page may only ask for data once the library is open
+            let window = app.config().app.windows[0].clone();
+            WebviewWindowBuilder::from_config(app.handle(), &window)?.build()?;
+            Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            commands::network::check_internet,
-            commands::sync::sync_catalog,
-            commands::db::get_books,
-            commands::db::get_authors,
-            commands::db::get_categories,
-            commands::db::get_books_by_author,
-            commands::db::get_books_by_category,
-            commands::db::search_books,
-            commands::db::get_reading_progress,
-            commands::db::save_reading_progress,
-            commands::db::get_bookmarks,
-            commands::db::get_all_bookmarks,
-            commands::db::add_bookmark,
-            commands::db::delete_bookmark,
-            commands::db::get_setting,
-            commands::db::set_setting,
-            commands::db::clear_cache,
-            commands::db::get_cache_size,
-            commands::db::get_missing_books,
-            commands::db::get_cached_epub_path,
-            commands::download::download_book,
-            commands::download::export_book,
+            commands::app_info,
+            commands::get_catalog,
+            commands::sync_catalog,
+            commands::get_details,
+            commands::list_downloads,
+            commands::download_book,
+            commands::delete_download,
+            commands::read_book,
+            commands::export_book,
+            commands::list_places,
+            commands::save_place,
+            commands::list_marks,
+            commands::save_mark,
+            commands::delete_mark,
+            commands::get_settings,
+            commands::set_settings,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

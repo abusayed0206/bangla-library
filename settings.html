@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>সেটিংস - বাংলা লাইব্রেরি</title>
+    <link rel="icon" href="/favicon.svg" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/src/global.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="site-name" href="index.html">বাংলা লাইব্রেরি</a>
+      <span id="offline" hidden>অফলাইন</span>
+      <nav aria-label="প্রধান"><a href="index.html">বই</a><a href="marks.html">বুকমার্ক</a><a href="settings.html" aria-current="page">সেটিংস</a></nav>
+    </header>
+    <main class="wrap">
+      <div class="page settings">
+        <h1>সেটিংস</h1>
+        <fieldset id="theme">
+          <legend>রং</legend>
+          <label class="choice"><input type="radio" name="theme" value="day" /><span>দিন</span></label>
+          <label class="choice"><input type="radio" name="theme" value="paper" /><span>কাগজ</span></label>
+          <label class="choice"><input type="radio" name="theme" value="night" /><span>রাত</span></label>
+        </fieldset>
+        <p>লেখার আকার, ফন্ট ও পাতার ধরন বই পড়ার সময় ওপরের <b>অ আ</b> বোতামে বদলানো যায়।</p>
+
+        <section>
+          <h2>অফলাইনে পড়া</h2>
+          <p id="storage" role="status"></p>
+          <div id="all" hidden>
+            <progress id="all-progress" max="1" value="0" aria-label="সব বই নামানোর অগ্রগতি"></progress>
+            <p id="all-text" role="status"></p>
+          </div>
+          <div class="row" style="margin-top: 1rem">
+            <button type="button" class="outline" id="get-all">সব বই নামান</button>
+            <button type="button" class="outline" id="stop" hidden>থামান</button>
+            <button type="button" class="plain" id="delete-all" hidden>নামানো বই মুছুন</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>বইয়ের তালিকা</h2>
+          <p id="catalog"></p>
+          <p><button type="button" class="outline" id="sync">নতুন বই আছে কি না দেখুন</button></p>
+        </section>
+
+        <section>
+          <h2>অ্যাপটি সম্পর্কে</h2>
+          <p>বাংলা উইকিসংকলনের যাচাই করা পুরোনো বাংলা বই পড়ার মুক্ত অ্যাপ। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না। কী পড়ছেন, তা শুধু এই যন্ত্রেই থাকে।</p>
+          <p>রক্ষণাবেক্ষণ করেন <a href="https://sayed.app" target="_blank" rel="noopener">Sayed</a>। পরামর্শ বা অভিযোগ জানান <a href="mailto:hello@sayed.app" target="_blank">hello@sayed.app</a> ঠিকানায়।</p>
+          <p id="version"></p>
+          <p><a href="https://bangla-library.sayed.app" target="_blank" rel="noopener">ওয়েবসাইট</a>, <a href="https://github.com/abusayed0206/bangla-library" target="_blank" rel="noopener">সোর্স কোড</a>, <a href="https://github.com/abusayed0206/bangla-library/blob/main/PRIVACY.md" target="_blank" rel="noopener">গোপনীয়তা</a></p>
+        </section>
+
+        <section>
+          <h2>কৃতজ্ঞতা</h2>
+          <p><a href="https://bn.wikisource.org" target="_blank" rel="noopener">বাংলা উইকিসংকলনের</a> স্বেচ্ছাসেবকেরা এখানকার প্রতিটি বই টাইপ ও যাচাই করেছেন। বইয়ের স্বত্বের তথ্য তার নিজের পাতায় আছে।</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/settings-page.ts"></script>
+  </body>
+</html>

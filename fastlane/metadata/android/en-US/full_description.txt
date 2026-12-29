@@ -1,0 +1,25 @@
+Bangla Library brings you more than 650 classic Bangla books: novels, stories, poems, plays, travel writing and true crime by Rabindranath Tagore, Bankim Chandra Chatterjee, Sarat Chandra Chattopadhyay and more than 270 other writers.
+
+Every book was typed and proofread by the volunteers of Bengali Wikisource.
+
+READING
+- Scroll through the book, or turn pages one or two at a time
+- Nine Bangla fonts, any text size, three line spacings
+- Day, paper and night colours
+- Your place is saved in every book, and you can add bookmarks with names
+
+FINDING BOOKS
+- Search in Bangla or English: "tagore" finds রবীন্দ্রনাথ ঠাকুর
+- Browse by type, decade and author
+- See opening lines, chapters and reading time before you start
+
+OFFLINE
+- Download one book or all of them, then read without internet
+- Save a book as an EPUB file for another reader
+
+Free and open source. No ads, no account, no tracking. New books arrive every month.
+
+The books come from Bengali Wikisource. This app is not made by the Wikimedia Foundation.
+
+Made by Sayed: https://sayed.app
+Help: hello@sayed.app

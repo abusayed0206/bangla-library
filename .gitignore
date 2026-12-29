@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+src-tauri/target
+src-tauri/gen/android
+src-tauri/gen/apple
+src-tauri/gen/schemas
+*.jks
+*.keystore

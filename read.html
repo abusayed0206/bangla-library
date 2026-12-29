@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>বাংলা লাইব্রেরি</title>
+    <link rel="icon" href="/favicon.svg" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/src/global.css" />
+    <link rel="stylesheet" href="/src/read.css" />
+  </head>
+  <body>
+    <div id="reader">
+      <header>
+        <a href="index.html" id="back" class="icon" aria-label="বইয়ের পাতায় ফিরে যান">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+        </a>
+        <p class="where"><strong id="title">বাংলা লাইব্রেরি</strong><span id="chapter-name"></span></p>
+        <button type="button" id="open-toc" disabled>অধ্যায়</button>
+        <button type="button" id="open-marks" class="icon" aria-label="বুকমার্ক" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" /></svg>
+        </button>
+        <button type="button" id="full" class="icon" aria-label="পুরো পর্দায় পড়ুন" aria-pressed="false" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" /></svg>
+        </button>
+        <button type="button" id="open-settings" aria-label="লেখার আকার, ফন্ট ও রং">অ আ</button>
+      </header>
+
+      <main>
+        <p class="note" id="status" role="status">বই আসছে…</p>
+        <div class="note" id="failed" role="alert" hidden>
+          <p id="fault"></p>
+          <p><button type="button" class="button" id="retry">আবার চেষ্টা করুন</button></p>
+        </div>
+        <button type="button" id="earlier" hidden>আগের অধ্যায়</button>
+        <button type="button" id="previous" class="icon turn" aria-label="আগের পাতা">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div id="content" lang="bn"></div>
+        <button type="button" id="next" class="icon turn" aria-label="পরের পাতা">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <div id="end"></div>
+        <p class="note" id="done" hidden><a class="button" href="index.html">আরও বই দেখুন</a></p>
+      </main>
+
+      <footer><div class="track"><div id="bar"></div></div><span id="left"></span></footer>
+
+      <dialog id="toc" aria-labelledby="toc-title">
+        <div class="sheet">
+          <div class="sheet-top"><h2 id="toc-title">অধ্যায়</h2><form method="dialog"><button class="icon" aria-label="বন্ধ করুন">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button></form></div>
+          <ol></ol>
+        </div>
+      </dialog>
+
+      <dialog id="settings" aria-label="লেখার আকার, ফন্ট ও রং">
+        <fieldset class="row"><legend>পড়ার ধরন</legend>
+          <label><input type="radio" name="layout" value="scroll" /><span>স্ক্রল</span></label>
+          <label><input type="radio" name="layout" value="one" /><span>এক পাতা</span></label>
+          <label class="big-screen"><input type="radio" name="layout" value="two" /><span>দুই পাতা</span></label>
+        </fieldset>
+        <fieldset class="row big-screen width"><legend>চওড়া</legend>
+          <label><input type="radio" name="width" value="narrow" /><span>কম</span></label>
+          <label><input type="radio" name="width" value="medium" /><span>মাঝারি</span></label>
+          <label><input type="radio" name="width" value="full" /><span>পুরো</span></label>
+        </fieldset>
+        <div class="row" role="group" aria-label="লেখার আকার">
+          <span>আকার</span>
+          <button type="button" id="smaller" aria-label="লেখা ছোট করুন">−</button>
+          <output id="size-value" aria-live="polite"></output>
+          <button type="button" id="larger" aria-label="লেখা বড় করুন">+</button>
+        </div>
+        <label class="row"><span>ফন্ট</span><select id="font"><option value="Noto Serif Bengali">নোটো সেরিফ</option><option value="Kalpurush">কালপুরুষ</option><option value="Ekush">একুশ</option><option value="Anek Bangla">অনেক বাংলা</option><option value="Bornomala">বর্ণমালা</option><option value="Bangla Kolom">বাংলা কলম</option><option value="Bornopata">বর্ণপাতা</option><option value="Bangla">বাংলা</option><option value="BCC Purno">BCC পূর্ণ</option></select></label>
+        <fieldset class="row"><legend>লাইনের ফাঁক</legend>
+          <label><input type="radio" name="line" value="1.6" /><span>কম</span></label>
+          <label><input type="radio" name="line" value="1.9" /><span>মাঝারি</span></label>
+          <label><input type="radio" name="line" value="2.3" /><span>বেশি</span></label>
+        </fieldset>
+        <fieldset class="row"><legend>রং</legend>
+          <label><input type="radio" name="theme" value="day" /><span>দিন</span></label>
+          <label><input type="radio" name="theme" value="paper" /><span>কাগজ</span></label>
+          <label><input type="radio" name="theme" value="night" /><span>রাত</span></label>
+        </fieldset>
+      </dialog>
+
+      <dialog id="marks" aria-labelledby="marks-title">
+        <div class="row"><h2 id="marks-title" style="flex: 1">বুকমার্ক</h2><form method="dialog"><button class="icon" aria-label="বন্ধ করুন">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button></form></div>
+        <form id="mark-form">
+          <label for="mark-name">এই জায়গার নাম</label>
+          <input id="mark-name" type="text" maxlength="200" autocomplete="off" />
+          <button class="button">এই জায়গাটি রাখুন</button>
+        </form>
+        <p id="no-marks" hidden>এই বইয়ে এখনো কোনো বুকমার্ক নেই।</p>
+        <ul class="marks" id="mark-list"></ul>
+      </dialog>
+    </div>
+    <script type="module" src="/src/reader.ts"></script>
+  </body>
+</html>

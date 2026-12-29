@@ -1,53 +1,35 @@
 [package]
 name = "bangla-library"
-version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+version = "0.2.0"
+description = "Read classic Bangla books, online and offline"
+authors = ["Sayed (https://sayed.app)"]
+license = "MIT"
 edition = "2021"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
 [lib]
-# The `_lib` suffix may seem redundant but it is necessary
-# to make the lib name unique and wouldn't conflict with the bin name.
-# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
 name = "bangla_library_lib"
+# cdylib is what Android loads
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["protocol-asset"] }
+tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.40.1", features = ["bundled"] }
-reqwest = { version = "0.13.4", features = ["json", "stream"] }
-tokio = { version = "1.52.3", features = ["full"] }
-dirs = "6.0.0"
-sha2 = "0.11.0"
-rbook = "0.7.10"
-walkdir = "2.5.0"
-tauri-plugin-dialog = "2"
+rusqlite = { version = "0.31", features = ["bundled"] }
+# rustls brings its own certificates, which Android needs
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2"] }
+# 0.11 has another output type
+sha2 = "0.10"
+thiserror = "1"
 
-# -----------------------------------------------------------------------------
-# DEV PROFILE: Optimized for maximum iteration speed
-# -----------------------------------------------------------------------------
 [profile.dev]
-opt-level = 0           # Do not optimize your own code (fastest compilation)
-debug = 0               # Disable heavy debug symbols to minimize linker stress
-strip = "debuginfo"     # Strip debug info out of the binary to speed up linking
-split-debuginfo = "unpacked" # Offloads what little debug metadata remains
-
-# -----------------------------------------------------------------------------
-# DEPENDENCY OVERRIDES: The secret to fast dev cycles
-# This compiles heavy third-party crates (Tauri, Serde) WITH optimizations ONCE.
-# Subsequent incremental builds of your app code will take milliseconds.
-# -----------------------------------------------------------------------------
-[profile.dev.package."*"]
-opt-level = 3           # Run dependencies at full speed so your app isn't sluggish
-debug = 0               # Drop dependency symbols to save massive disk I/O and time
+debug = 0
 
 [profile.release]
 panic = "abort"

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/check-version.mjs
+      - run: node scripts/check-listings.mjs
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # The stand-in for tests in a browser must never reach the app
+      - run: '! grep -rl "dev.downloads" dist'
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.99.1
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          cache-on-failure: true
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy libwebkit2gtk-4.1-dev librsvg2-dev
+          mkdir -p dist # Tauri wants the folder to exist
+      - working-directory: src-tauri
+        run: cargo fmt --check
+      - if: '!cancelled()'
+        working-directory: src-tauri
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - if: '!cancelled()'
+        working-directory: src-tauri
+        run: cargo test --locked
+
+  # Windows has its own code for the data folder, and most people use the app there
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.99.1
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          cache-on-failure: true
+      - run: mkdir dist
+      - working-directory: src-tauri
+        run: cargo test --locked
