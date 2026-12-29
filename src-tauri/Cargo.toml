@@ -21,7 +21,7 @@ tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.31", features = ["bundled"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
 # rustls brings its own certificates, which Android needs
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2"] }
 # 0.11 has another output type
