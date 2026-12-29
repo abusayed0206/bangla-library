@@ -34,12 +34,16 @@ open "$app"
 sleep 10
 shot 2-continue "$2"
 # A click on the book under "continue reading", to see the reader itself. Look at the picture.
-osascript -e 'tell application "System Events" to tell process "Bangla Library"
-  set frontmost to true
-  set {x, y} to position of window 1
-  set {w, h} to size of window 1
-  click at {x + 200, y + 330}
-end tell' || echo "::warning::This Mac does not allow clicks: there is no picture of the reader"
+osascript -l JavaScript -e '
+  ObjC.import("Cocoa");
+  const app = Application("System Events").processes["Bangla Library"];
+  app.frontmost = true;
+  const [x, y] = app.windows[0].position();
+  const point = $.CGPointMake(x + 200, y + 330);
+  for (const kind of [$.kCGEventMouseMoved, $.kCGEventLeftMouseDown, $.kCGEventLeftMouseUp]) {
+    $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateMouseEvent($(), kind, point, $.kCGMouseButtonLeft));
+    delay(0.2);
+  }' || echo "::warning::This Mac does not allow clicks: there is no picture of the reader"
 sleep 8
 shot 3-reader "$2"
 echo "macOS app works"
