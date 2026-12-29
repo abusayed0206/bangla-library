@@ -20,13 +20,19 @@ package app.sayed.banglalibrary
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import kotlin.math.ceil
 
 class MainActivity : TauriActivity() {
   private var page: WebView? = null
+  @Volatile private var top = 0
+  @Volatile private var bottom = 0
 
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
@@ -35,10 +41,24 @@ class MainActivity : TauriActivity() {
 
   override fun onWebViewCreate(webView: WebView) {
     page = webView
+    webView.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ -> measureBars(view) }
     webView.addJavascriptInterface(SystemBars(), "SystemBars")
   }
 
+  private fun measureBars(view: View) {
+    val insets = ViewCompat.getRootWindowInsets(view) ?: return
+    val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+    val density = resources.displayMetrics.density
+    top = ceil(bars.top / density).toInt()
+    bottom = ceil(bars.bottom / density).toInt()
+  }
+
   inner class SystemBars {
+    // The WebView tells only the first page how high the bars are. These are in CSS pixels, for all others.
+    @JavascriptInterface fun top(): Int = this@MainActivity.top
+
+    @JavascriptInterface fun bottom(): Int = this@MainActivity.bottom
+
     @JavascriptInterface
     fun dark(on: Boolean) {
       runOnUiThread {

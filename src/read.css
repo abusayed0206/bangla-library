@@ -19,10 +19,10 @@ html, body { background: var(--page); color: var(--text); }
 #reader { --measure: 40rem; }
 #reader[data-width='medium'] { --measure: 56rem; }
 #reader[data-width='full'] { --measure: 100%; }
-main { max-width: var(--measure); min-height: 100vh; margin: 0 auto; padding: 6.5rem 1.35rem 5rem; }
+main { max-width: var(--measure); min-height: 100vh; margin: 0 auto; padding: calc(6.5rem + var(--safe-top)) 1.35rem 5rem; }
 #content { font-size: var(--size); }
 #previous, #next { display: none; }
-.paged main { position: relative; height: 100dvh; min-height: 0; padding-block: 4.25rem 2.5rem; }
+.paged main { position: relative; height: 100dvh; min-height: 0; padding-block: calc(4.25rem + var(--safe-top)) calc(2.5rem + var(--safe-bottom)); }
 /* With the bars hidden, the text takes their space too. */
 .paged.quiet main { padding-block: 1.25rem; }
 .paged #content { touch-action: pan-y pinch-zoom; }
@@ -44,7 +44,7 @@ main { max-width: var(--measure); min-height: 100vh; margin: 0 auto; padding: 6.
 .note p + p { margin-top: 1.25rem; }
 
 header, footer { position: fixed; inset-inline: 0; z-index: 2; background: var(--page); transition: transform .2s ease; }
-header { top: 0; display: flex; align-items: center; gap: .5rem; padding: .35rem max(.5rem, env(safe-area-inset-right)) .35rem max(.5rem, env(safe-area-inset-left)); padding-top: max(.35rem, env(safe-area-inset-top)); border-bottom: 1px solid var(--panel); }
+header { top: 0; display: flex; align-items: center; gap: .5rem; padding: .35rem max(.5rem, env(safe-area-inset-right)) .35rem max(.5rem, env(safe-area-inset-left)); padding-top: max(.35rem, var(--safe-top)); border-bottom: 1px solid var(--panel); }
 .quiet header { transform: translateY(-100%); }
 .quiet footer { transform: translateY(100%); }
 /* Full screen always keeps one slim row of controls and the progress line. */
@@ -63,20 +63,20 @@ button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline-color: var(--link); outline-offset: 1px; }
 #earlier { display: flex; margin: 0 auto 2.5rem; background: var(--panel); }
 
-footer { bottom: 0; display: flex; align-items: center; gap: 1rem; padding: .4rem 1.35rem max(.4rem, env(safe-area-inset-bottom)); font-size: .875rem; color: var(--quiet); }
+footer { bottom: 0; display: flex; align-items: center; gap: 1rem; padding: .4rem 1.35rem max(.4rem, var(--safe-bottom)); font-size: .875rem; color: var(--quiet); }
 .track { flex: 1; height: 3px; background: var(--panel); }
 #bar { height: 100%; background: var(--link); transform: scaleX(0); transform-origin: left; }
 
 #toc { width: min(24rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--page); color: var(--text); }
 .sheet { min-height: 100%; padding: 0 .75rem 2rem; }
-.sheet-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: .5rem .25rem .5rem .75rem; background: var(--page); }
+.sheet-top { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: calc(.5rem + var(--safe-top)) .25rem .5rem .75rem; background: var(--page); }
 .sheet h2 { font-size: 1.25rem; }
 .sheet ol { list-style: none; padding: 0; }
 .sheet ol button { display: block; width: 100%; min-height: 44px; padding: .6rem .75rem; border: 0; border-radius: 4px; background: none; color: inherit; text-align: start; cursor: pointer; }
 .sheet ol button:hover { background: var(--panel); }
 .sheet ol button[aria-current] { background: var(--panel); font-weight: 600; }
 
-#settings, #marks { width: min(25rem, calc(100vw - 1rem)); max-height: calc(100dvh - 5rem); margin: calc(4rem + env(safe-area-inset-top)) max(.5rem, env(safe-area-inset-right)) auto auto; padding: .75rem 1.1rem; border: 1px solid var(--quiet); border-radius: 6px; background: var(--page); color: var(--text); }
+#settings, #marks { width: min(25rem, calc(100vw - 1rem)); max-height: calc(100dvh - 5rem); margin: calc(4rem + var(--safe-top)) max(.5rem, env(safe-area-inset-right)) auto auto; padding: .75rem 1.1rem; border: 1px solid var(--quiet); border-radius: 6px; background: var(--page); color: var(--text); }
 #marks h2 { font-size: 1.25rem; }
 #mark-form { display: grid; gap: .6rem; margin: .75rem 0 1rem; }
 #mark-form input { width: 100%; height: 48px; padding: 0 .8rem; }

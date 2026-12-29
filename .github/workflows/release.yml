@@ -220,6 +220,10 @@ jobs:
           path: out/*
           if-no-files-found: error
       - run: bash qa/macos_smoke.sh out/*.dmg "$(uname -m)"
+      - if: '!cancelled()'
+        run: |
+          sudo safaridriver --enable
+          node qa/safari_smoke.mjs safari
       - uses: actions/upload-artifact@v7
         if: '!cancelled()'
         with:

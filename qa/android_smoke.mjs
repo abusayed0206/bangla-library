@@ -127,6 +127,8 @@ await until("the text of the book", 60, () => js(`${onPage("read.html")} && ${ch
 await sleep(3000);
 shot("3-reader");
 await fits("The reader");
+const bar = await js(`document.querySelector("#open-toc").getBoundingClientRect().top * devicePixelRatio`);
+if (bar < 60) throw new Error(`The buttons of the reader are under the status bar (${bar}px)`);
 
 await tap("#open-toc");
 await until("the chapter list", 10, () => js(`document.querySelector("#toc").open`));

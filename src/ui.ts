@@ -6,7 +6,7 @@ declare global {
   interface Window {
     goBack?: () => boolean;
     /** Android only, from MainActivity in scripts/android-init.sh */
-    SystemBars?: { dark(on: boolean): void };
+    SystemBars?: { dark(on: boolean): void; top(): number; bottom(): number };
   }
 }
 

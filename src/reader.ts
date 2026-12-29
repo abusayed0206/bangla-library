@@ -15,7 +15,8 @@ const bar = $("bar");
 const left = $("left");
 const toc = $<HTMLDialogElement>("toc");
 const panel = $<HTMLDialogElement>("settings");
-const HEADER = 72;
+// The bar at the top, and on a phone the clock above it
+const HEADER = 72 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--safe-top")) || 0);
 let words = 0;
 
 /* ---------- Settings ---------- */
@@ -147,7 +148,7 @@ own.replaceSync(`
   .chapter { padding-bottom: 5rem; text-align: start; line-height: var(--line); overflow-x: clip; }
   :host(.paged) { overflow: clip; overflow-clip-margin: 0; height: 100%; }
   :host(.paged) .chapter { box-sizing: border-box; height: 100%; padding: 0; overflow: visible; columns: var(--columns) auto; column-gap: ${GAP}px; column-fill: auto; will-change: transform; orphans: 2; widows: 2; }
-  :host(.paged) .chapter img { max-height: 88vh; max-height: calc(100dvh - 6.5rem); object-fit: contain; }
+  :host(.paged) .chapter img { max-height: 88vh; max-height: calc(100dvh - 6.5rem - var(--safe-top) - var(--safe-bottom)); object-fit: contain; }
   .chapter a { overflow-wrap: anywhere; }
   .chapter, .chapter * { font-family: var(--font), 'Noto Serif Bengali', serif !important; color: inherit !important; background-color: transparent !important; background-image: none !important; }
   .chapter p { margin: 0 0 .9em; line-height: inherit; }
@@ -382,6 +383,7 @@ async function setFull(on?: boolean) {
   const next = on ?? !(await app.isFullscreen());
   await app.setFullscreen(next);
   full.ariaPressed = String(next);
+  reader.classList.toggle('full', next);
 }
 full.addEventListener('click', () => setFull());
 addEventListener('keydown', (e) => {

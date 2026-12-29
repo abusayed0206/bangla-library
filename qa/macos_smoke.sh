@@ -27,14 +27,10 @@ shot 1-library "$2"
 
 osascript -e 'tell application "Bangla Library" to quit'
 sleep 3
-# A place in a book that is on the device: the reader must open it by itself, which shows whether WebKit can run it
+# A place and a book in the folder of the app: the library must offer to continue. The reader has its own test, qa/safari_smoke.mjs
 curl -sSfL -o "$data/cache/epubs/868164.epub" https://bdlit.sayed.app/books/868164.epub
 sqlite3 "$data/bangla-library.sqlite3" "INSERT INTO place (book_id, progress, cfi, updated_at) VALUES ('868164', 0.42, 'epubcfi(/6/36[c14_80_dine_bhupradaksina_prathama_khanda_caturddasa_pariccheda]!/4/2)', 1);"
 open "$app"
 sleep 10
 shot 2-continue "$2"
-# Only for the screenshot: a Mac may refuse key presses and clicks from a script
-osascript -e 'tell application "System Events" to tell process "Bangla Library" to click (first link of UI element 1 of scroll area 1 of group 1 of group 1 of window 1 whose name contains "ভূপ্রদক্ষিণ")' || true
-sleep 6
-shot 3-reader "$2"
 echo "macOS app works"
