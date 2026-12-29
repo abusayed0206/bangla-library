@@ -27,6 +27,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import kotlin.math.ceil
 
 class MainActivity : TauriActivity() {
@@ -47,7 +48,8 @@ class MainActivity : TauriActivity() {
 
   private fun measureBars(view: View) {
     val insets = ViewCompat.getRootWindowInsets(view) ?: return
-    val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+    // Also while the status bar is hidden, so that the text does not jump and stays clear of the camera
+    val bars = insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
     val density = resources.displayMetrics.density
     top = ceil(bars.top / density).toInt()
     bottom = ceil(bars.bottom / density).toInt()
@@ -65,6 +67,16 @@ class MainActivity : TauriActivity() {
         val bars = WindowCompat.getInsetsController(window, window.decorView)
         bars.isAppearanceLightStatusBars = !on
         bars.isAppearanceLightNavigationBars = !on
+      }
+    }
+
+    @JavascriptInterface
+    fun reading(on: Boolean) {
+      runOnUiThread {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        val status = WindowInsetsCompat.Type.statusBars()
+        if (on) bars.hide(status) else bars.show(status)
       }
     }
   }

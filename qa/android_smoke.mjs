@@ -84,6 +84,14 @@ const strip = async (where) => {
   const height = await js(`parseFloat(getComputedStyle(document.body, "::before").height) * devicePixelRatio`);
   if (!(height >= 60)) throw new Error(`${where} scrolls behind the status bar (${height}px)`);
 };
+const statusBar = () => !/type=statusBars[^\n]*visible=false/.test(adb("shell", "dumpsys", "window", "displays").toString());
+// At the end of a page, its last line must be above the bar with the pages
+const ends = async (where) => {
+  await js(`scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" })`);
+  await sleep(500);
+  const hidden = await js(`document.querySelector("main").lastElementChild.getBoundingClientRect().bottom - document.querySelector("header.top nav").getBoundingClientRect().top`);
+  if (hidden > 0) throw new Error(`The end of ${where} is ${hidden}px behind the bottom bar`);
+};
 const count = (selector) => `document.querySelectorAll(${JSON.stringify(selector)}).length`;
 const back = () => adb("shell", "input", "keyevent", "KEYCODE_BACK");
 const fits = async (where) => {
@@ -136,6 +144,7 @@ await fits("The reader");
 const bar = await js(`document.querySelector("#open-toc").getBoundingClientRect().top * devicePixelRatio`);
 if (bar < 60) throw new Error(`The buttons of the reader are under the status bar (${bar}px)`);
 await strip("The reader");
+await until("no status bar while reading", 10, () => !statusBar());
 
 await tap("#open-toc");
 await until("the chapter list", 10, () => js(`document.querySelector("#toc").open`));
@@ -165,6 +174,8 @@ await js(`document.querySelector("#marks").close()`);
 await sleep(1000);
 back();
 await until("the book after Back from the reader", 30, () => js(onPage("book.html")));
+await until("the status bar again", 10, statusBar);
+await ends("a book");
 back();
 await until("the library after Back", 30, () => js(`!${onPage("book.html")} && ${library}`));
 await tap("header.top nav a[href='settings.html']");
@@ -172,6 +183,8 @@ await until("settings", 30, () => js(`${onPage("settings.html")} && ${has("#stor
 await sleep(1000);
 shot("6-settings");
 await fits("Settings");
+await ends("the settings");
+shot("6-settings-end");
 back();
 await until("the library after settings", 30, () => js(`!${onPage("settings.html")} && ${library}`));
 back();

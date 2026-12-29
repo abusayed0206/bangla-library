@@ -309,6 +309,9 @@ addEventListener(
   { passive: true },
 );
 addEventListener('pagehide', save);
+// Android hides its status bar while a book is open
+addEventListener('pageshow', () => window.SystemBars?.reading(true));
+addEventListener('pagehide', () => window.SystemBars?.reading(false));
 document.addEventListener('visibilitychange', () => document.hidden && save());
 
 shadow.addEventListener('click', (e) => {
