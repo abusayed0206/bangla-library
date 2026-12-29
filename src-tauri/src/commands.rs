@@ -13,20 +13,24 @@ use tauri_plugin_fs::{FsExt, OpenOptions};
 #[derive(Serialize)]
 pub struct AppInfo {
     version: &'static str,
-    /// Installed from a store, which also updates it. The Google Play build sets BANGLA_STORE.
     store: bool,
     mobile: bool,
     damaged: bool,
+}
+
+/// Installed from a store, which also updates it. The Google Play build sets BANGLA_STORE.
+pub fn from_store() -> bool {
+    option_env!("BANGLA_STORE").is_some()
+        || cfg!(windows)
+            && std::env::current_exe()
+                .is_ok_and(|path| path.components().any(|c| c.as_os_str() == "WindowsApps"))
 }
 
 #[tauri::command]
 pub fn app_info(library: State<Library>) -> AppInfo {
     AppInfo {
         version: env!("CARGO_PKG_VERSION"),
-        store: option_env!("BANGLA_STORE").is_some()
-            || cfg!(windows)
-                && std::env::current_exe()
-                    .is_ok_and(|path| path.components().any(|c| c.as_os_str() == "WindowsApps")),
+        store: from_store(),
         mobile: cfg!(mobile),
         damaged: library.damaged,
     }

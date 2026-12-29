@@ -44,6 +44,17 @@ const commands: Record<string, (args: any) => unknown> = {
     return id;
   },
   delete_mark: ({ id }) => write("marks", read<Mark[]>("marks", []).filter((m) => m.id !== id)),
+  check_update: () => {
+    if (offline()) throw "network";
+    return read("update", null);
+  },
+  install_update: async ({ progress }: { progress: { onmessage(step: object): void } }) => {
+    for (const done of [20, 60, 100]) {
+      progress.onmessage({ done, total: 100 });
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    throw "update";
+  },
   get_settings: () => read("settings", null),
   set_settings: ({ value }) => write("settings", value),
 };

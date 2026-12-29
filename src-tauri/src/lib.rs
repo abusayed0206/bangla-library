@@ -2,6 +2,7 @@ mod commands;
 mod error;
 mod net;
 mod store;
+mod update;
 
 use std::path::PathBuf;
 use store::Library;
@@ -20,7 +21,10 @@ fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    builder
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
@@ -48,6 +52,8 @@ pub fn run() {
             commands::delete_mark,
             commands::get_settings,
             commands::set_settings,
+            update::check_update,
+            update::install_update,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

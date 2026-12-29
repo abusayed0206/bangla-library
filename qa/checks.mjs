@@ -87,6 +87,9 @@ export async function checkApp({ js, shot }) {
   await until("the list of bookmarks", 15, `${onPage("marks.html")} && ${has("#books", "পরীক্ষা")} && ${has("#books h2", "ভূপ্রদক্ষিণ")}`);
   await js(open("settings.html"));
   await until("settings with one book on the device", 15, `${onPage("settings.html")} && ${has("#storage", "১টি বই")} && ${has("#version", "০.২")}`);
+  // The button must answer: a newer version, or that this is the newest
+  await js(click("#look"));
+  await until("an answer about new versions", 30, `${count(".update")} === 1 || ${has(".toast", "নতুন সংস্করণ")}`);
   await shot("6-settings");
   await fits("settings");
   await js(open("index.html"));

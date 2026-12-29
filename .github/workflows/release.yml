@@ -50,7 +50,10 @@ jobs:
           cache-on-failure: true
       - run: npm ci
       # tauri.windows.conf.json keeps the ID that the Microsoft Store already knows; only the Store package may use it.
-      - run: npm run tauri -- build --ci --target x86_64-pc-windows-msvc --bundles nsis --config src-tauri/tauri.nsis.conf.json
+      - run: npm run tauri -- build --ci --target x86_64-pc-windows-msvc --bundles nsis --config src-tauri/tauri.nsis.conf.json --config src-tauri/tauri.updater.conf.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - run: npm run msix:build -- --arch x64 --runner npm
       - name: Collect and check the packages
         shell: pwsh
@@ -71,6 +74,7 @@ jobs:
           }
           New-Item -ItemType Directory out | Out-Null
           $nsis + $store | Copy-Item -Destination out
+          Copy-Item "$($nsis[0].FullName).sig" out
       - uses: actions/upload-artifact@v7
         with:
           name: package-windows
@@ -125,11 +129,14 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -qy libwebkit2gtk-4.1-dev librsvg2-dev patchelf xdg-utils libfuse2
       - run: npm ci
-      - run: npm run tauri -- build --ci --bundles deb,rpm,appimage
+      - run: npm run tauri -- build --ci --bundles deb,rpm,appimage --config src-tauri/tauri.updater.conf.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - run: |
           mkdir out
-          cp src-tauri/target/release/bundle/{deb/*.deb,rpm/*.rpm,appimage/*.AppImage} out/
-          [ "$(ls out | wc -l)" = 3 ]
+          cp src-tauri/target/release/bundle/{deb/*.deb,rpm/*.rpm,appimage/*.AppImage,appimage/*.AppImage.sig} out/
+          [ "$(ls out | wc -l)" = 4 ]
       - uses: actions/upload-artifact@v7
         with:
           name: package-linux-${{ matrix.arch }}
@@ -210,10 +217,18 @@ jobs:
           cache-on-failure: true
       - run: npm ci
       # "-" signs without an Apple account; Apple Silicon refuses to run unsigned apps.
-      - run: npm run tauri -- build --ci --bundles app,dmg
+      - run: npm run tauri -- build --ci --bundles app,dmg --config src-tauri/tauri.updater.conf.json
         env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           APPLE_SIGNING_IDENTITY: '-'
-      - run: mkdir out && cp src-tauri/target/release/bundle/dmg/*.dmg out/
+      # Both Macs give the archive for the updater the same name
+      - run: |
+          mkdir out
+          cp src-tauri/target/release/bundle/dmg/*.dmg out/
+          name=$(basename out/*.dmg .dmg)
+          cp src-tauri/target/release/bundle/macos/*.app.tar.gz "out/$name.app.tar.gz"
+          cp src-tauri/target/release/bundle/macos/*.app.tar.gz.sig "out/$name.app.tar.gz.sig"
       - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.runner }}
@@ -268,7 +283,7 @@ jobs:
           workspaces: src-tauri
           key: ${{ matrix.kind }}
           cache-on-failure: true
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             /usr/local/lib/android/sdk/ndk/${{ env.NDK }}
@@ -401,6 +416,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           pattern: package-*
@@ -411,8 +427,9 @@ jobs:
         run: |
           cd files
           ls -l
-          [ "$(ls | wc -l)" = 12 ] # 2 Windows, 6 Linux, 2 macOS, 2 Android
+          [ "$(ls | wc -l)" = 19 ] # 2 Windows, 6 Linux, 4 macOS, 2 Android, and 5 signatures
           # GitHub replaces spaces in file names, which would not match the checksum list.
           for file in *' '*; do mv "$file" "${file// /-}"; done
+          node ../scripts/latest-json.mjs . "$GITHUB_REF_NAME"
           sha256sum * > SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" * -R "$GITHUB_REPOSITORY" --verify-tag --generate-notes --draft

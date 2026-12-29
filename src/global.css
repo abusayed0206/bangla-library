@@ -190,3 +190,9 @@ dt { color: var(--muted); }
 .choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 4px; background: var(--paper); cursor: pointer; }
 .choice input:checked + span { background: var(--action); color: #fff; }
 .choice input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* new version */
+.update { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1.5rem; padding: .9rem 1.1rem; border-radius: 4px; background: var(--paper); }
+.update p { margin: 0; }
+.update progress { flex: 1 1 12rem; }
+.settings .update { margin: 1rem 0; }

@@ -26,7 +26,10 @@ rusqlite = { version = "0.31", features = ["bundled"] }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2"] }
 # 0.11 has another output type
 sha2 = "0.10"
-thiserror = "1"
+thiserror = "2"
+
+[target.'cfg(any(windows, target_os = "macos", target_os = "linux"))'.dependencies]
+tauri-plugin-updater = "2"
 
 [profile.dev]
 debug = 0

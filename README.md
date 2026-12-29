@@ -39,6 +39,7 @@
 - Opening lines, chapters and reading time before you start
 - Download one book or all of them and read without internet
 - Save a book as EPUB
+- New versions: the stores update the app. Everywhere else it tells you, and on Windows, macOS and the AppImage it also installs them
 
 ## Development
 
@@ -72,10 +73,15 @@ The app ID is `app.sayed.banglalibrary`. The Microsoft Store package keeps its f
 |---|---|
 | Windows x64 | NSIS installer, `.msixbundle` for the Store |
 | Linux x64 and arm64 | `.deb`, `.rpm`, `.AppImage` |
-| macOS | one `.dmg` for Apple Silicon, one for Intel |
+| macOS | one `.dmg` for Apple Silicon, one for Intel, and an `.app.tar.gz` of each for the updater |
 | Android | signed `.apk`, `.aab` for Google Play |
+| All | `latest.json` for the updater, `SHA256SUMS.txt` |
 
 4. Upload the `.msixbundle` in Partner Center and the `.aab` in Play Console. See [docs/listings](docs/listings/README.md).
+
+### Updater
+
+`TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` sign every package that the app may install by itself. The public half is in `src-tauri/tauri.conf.json`. Without the private key no installed app can ever update itself again, so keep a backup.
 
 ### Android signing
 

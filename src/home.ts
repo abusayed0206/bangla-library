@@ -1,6 +1,7 @@
 import { $, bookPage, coverOf, el, info, readPage, toast } from "./ui.ts";
-import { allBooks, listPlaces, syncCatalog } from "./api.ts";
+import { allBooks, checkUpdate, listPlaces, syncCatalog } from "./api.ts";
 import { filterCards, KINDS, PAGE_SIZE, shortTitle, toBn, toCards, toEn, type Card, type Filter } from "./book.ts";
+import { updateBox } from "./update.ts";
 
 const grid = $<HTMLUListElement>("grid");
 const more = $<HTMLButtonElement>("more");
@@ -138,4 +139,13 @@ if (!sessionStorage.getItem("synced")) {
   } catch (fault) {
     $("offline").hidden = fault !== "network";
   }
+}
+
+// Also once per start, and not again after "later"
+if (!info.store && !sessionStorage.getItem("update-asked")) {
+  const done = () => sessionStorage.setItem("update-asked", "1");
+  // Offline or not, the library works. Settings has a button that shows what went wrong.
+  const found = await checkUpdate().catch(() => undefined);
+  if (found) document.querySelector("main")!.prepend(updateBox(found, done));
+  else if (found === null) done();
 }

@@ -19,6 +19,8 @@ pub enum AppError {
     Json(#[from] serde_json::Error),
     #[error("file error: {0}")]
     Io(#[from] std::io::Error),
+    #[error("update error: {0}")]
+    Update(String),
     #[error("system error: {0}")]
     Tauri(#[from] tauri::Error),
 }
@@ -30,6 +32,7 @@ impl AppError {
             Self::Checksum | Self::Catalog => "checksum",
             Self::NotDownloaded => "not_downloaded",
             Self::Io(_) => "file",
+            Self::Update(_) => "update",
             _ => "other",
         }
     }

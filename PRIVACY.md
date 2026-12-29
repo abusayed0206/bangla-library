@@ -8,6 +8,7 @@ This policy covers the app on Windows, Linux, macOS and Android. The developer i
 
 - **On your device:** the app stores the books you open, how far you read, your bookmarks and your settings. They never leave your device.
 - **Internet:** the app gets the list of books, covers, chapter lists and books from `bdlit.sayed.app`, which runs on Cloudflare. Like every web server, it sees your IP address and which file is asked for. The developer does not use this to find out who reads what.
+- **New versions:** a version that does not come from a store asks `github.com` once per start whether there is a newer one. GitHub sees your IP address, as with any visit.
 - **Links:** PDF, MOBI and TXT files, scans and Wikisource pages open in your browser only when you choose them. Those websites have their own policies.
 - **Children:** the app is for a general audience and collects no data from anyone.
 - **Deleting:** uninstall the app. On Windows (installer version), Linux and macOS, also delete its data folder: `bangla-library` on Windows, `app.sayed.banglalibrary` elsewhere.

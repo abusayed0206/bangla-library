@@ -9,8 +9,9 @@ export type Place = Spot & { book_id: string; updated_at: number };
 export type Mark = Omit<Spot, "progress"> & { id: number; book_id: string; progress: number | null; label: string; created_at: number };
 export type AppInfo = { version: string; store: boolean; mobile: boolean; damaged: boolean };
 export type Settings = { theme: string; font: string; size: number; line: number; layout: string; width: string };
+export type NewVersion = { version: string; install: boolean };
 /** What went wrong, as src-tauri/src/error.rs names it */
-export type Fault = "network" | "checksum" | "not_downloaded" | "file" | "other";
+export type Fault = "network" | "checksum" | "not_downloaded" | "file" | "update" | "other";
 
 type Call = <T>(command: string, args?: Record<string, unknown>) => Promise<T>;
 
@@ -30,6 +31,12 @@ export const listPlaces = () => call<Place[]>("list_places");
 export const savePlace = (place: Place) => call<void>("save_place", { place });
 export const listMarks = () => call<Mark[]>("list_marks");
 export const saveMark = (mark: Mark) => call<number>("save_mark", { mark });
+export const checkUpdate = () => call<NewVersion | null>("check_update");
+export function installUpdate(report: (part: number) => void) {
+  const progress = new Channel<{ done: number; total: number }>();
+  progress.onmessage = ({ done, total }) => total && report(done / total);
+  return call<void>("install_update", { progress });
+}
 export const deleteMark = (id: number) => call<void>("delete_mark", { id });
 
 const DEFAULTS: Settings = {
@@ -105,6 +112,8 @@ export function faultText(fault: unknown) {
       return "ফাইলটি ঠিকমতো আসেনি। একটু পরে আবার চেষ্টা করুন।";
     case "file":
       return "ফাইলটি রাখা যায়নি। যন্ত্রে জায়গা আছে কি না দেখুন।";
+    case "update":
+      return "নতুন সংস্করণটি বসানো যায়নি। একটু পরে আবার চেষ্টা করুন, বা ওয়েবসাইট থেকে নামিয়ে নিন।";
     case "not_downloaded":
       return "বইটি এই যন্ত্রে নেই। আগে নামিয়ে নিন।";
     default:

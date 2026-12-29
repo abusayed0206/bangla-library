@@ -1,7 +1,7 @@
 import { $, ask, el, info, setTheme, settings, toast } from "./ui.ts";
-import { allBooks, deleteDownload, downloadBook, faultText, getCatalog, setSettings, syncCatalog } from "./api.ts";
+import { allBooks, checkUpdate, deleteDownload, downloadBook, faultText, getCatalog, setSettings, syncCatalog } from "./api.ts";
 import { megabytes, toBn } from "./book.ts";
-import { LATEST } from "./release.ts";
+import { updateBox } from "./update.ts";
 
 const AT_ONCE = 3;
 const getAll = $<HTMLButtonElement>("get-all");
@@ -101,11 +101,20 @@ sync.addEventListener("click", async () => {
 
 $("version").textContent = `সংস্করণ ${toBn(info.version)}`;
 if (!info.store) {
-  // The app does not update itself. A store does that, everyone else gets the page with the newest files.
-  const link = el("a", "", "নতুন সংস্করণ আছে কি না দেখুন");
-  link.href = LATEST;
-  link.target = "_blank";
-  link.rel = "noopener";
-  $("version").append(". ", link);
+  const look = el("button", "outline", "নতুন সংস্করণ আছে কি না দেখুন");
+  look.type = "button";
+  look.id = "look";
+  look.addEventListener("click", async () => {
+    look.disabled = true;
+    try {
+      const found = await checkUpdate();
+      if (found) look.replaceWith(updateBox(found));
+      else toast("এটিই সবচেয়ে নতুন সংস্করণ।");
+    } catch (fault) {
+      toast(faultText(fault));
+    }
+    look.disabled = false;
+  });
+  $("version").after(el("p", "", look));
 }
 await show();
