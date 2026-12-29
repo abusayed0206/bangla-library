@@ -79,6 +79,11 @@ async function tap(selector) {
   });
   adb("shell", "input", "tap", ...point.split(" ").map((n) => String(Math.round(Number(n)))));
 }
+// The page must not scroll behind the clock
+const strip = async (where) => {
+  const height = await js(`parseFloat(getComputedStyle(document.body, "::before").height) * devicePixelRatio`);
+  if (!(height >= 60)) throw new Error(`${where} scrolls behind the status bar (${height}px)`);
+};
 const count = (selector) => `document.querySelectorAll(${JSON.stringify(selector)}).length`;
 const back = () => adb("shell", "input", "keyevent", "KEYCODE_BACK");
 const fits = async (where) => {
@@ -100,6 +105,7 @@ await fits("The library");
 const top = await js(`document.querySelector(".site-name").getBoundingClientRect().top * devicePixelRatio`);
 console.log(`    the name starts at ${top}px`);
 if (top < 60) throw new Error("The name of the app is under the status bar");
+await strip("The library");
 
 await js(`(document.querySelector("#q").value = "tagore", document.querySelector("#q").dispatchEvent(new Event("input")))`);
 await until("a search in English for a Bangla name", 10, () => js(`${count("#grid .card")} > 20 && ${has("#grid .meta", "রবীন্দ্রনাথ")}`));
@@ -129,6 +135,7 @@ shot("3-reader");
 await fits("The reader");
 const bar = await js(`document.querySelector("#open-toc").getBoundingClientRect().top * devicePixelRatio`);
 if (bar < 60) throw new Error(`The buttons of the reader are under the status bar (${bar}px)`);
+await strip("The reader");
 
 await tap("#open-toc");
 await until("the chapter list", 10, () => js(`document.querySelector("#toc").open`));

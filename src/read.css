@@ -13,6 +13,7 @@
 :root[data-theme='night'] { --page: #101714; --text: #cbd5ce; --quiet: #93a39a; --panel: #1d2924; --link: #7fd0ae; --art: invert(1); }
 html.paged { overflow: hidden; }
 html, body { background: var(--page); color: var(--text); }
+body::before { z-index: 1; background: var(--page); }
 
 
 #reader { --font: 'Noto Serif Bengali'; --size: 21px; --line: 1.9; }
@@ -24,7 +25,7 @@ main { max-width: var(--measure); min-height: 100vh; margin: 0 auto; padding: ca
 #previous, #next { display: none; }
 .paged main { position: relative; height: 100dvh; min-height: 0; padding-block: calc(4.25rem + var(--safe-top)) calc(2.5rem + var(--safe-bottom)); }
 /* With the bars hidden, the text takes their space too. */
-.paged.quiet main { padding-block: 1.25rem; }
+.paged.quiet main { padding-block: calc(1.25rem + var(--safe-top)) calc(1.25rem + var(--safe-bottom)); }
 .paged #content { touch-action: pan-y pinch-zoom; }
 .paged #earlier, .paged #done, .paged #end { display: none; }
 #settings .big-screen { display: none; }
