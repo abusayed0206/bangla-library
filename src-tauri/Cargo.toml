@@ -1,6 +1,6 @@
 [package]
 name = "bangla-library"
-version = "0.2.1"
+version = "0.2.2"
 description = "Read classic Bangla books, online and offline"
 authors = ["Sayed (https://sayed.app)"]
 license = "MIT"

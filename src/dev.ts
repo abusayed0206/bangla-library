@@ -8,7 +8,7 @@ const write = (key: string, value: unknown) => localStorage.setItem(`dev.${key}`
 const offline = () => localStorage.getItem("dev.offline") !== null;
 
 const commands: Record<string, (args: any) => unknown> = {
-  app_info: () => ({ version: "0.2.1", store: false, mobile: localStorage.getItem("dev.mobile") !== null, damaged: false }),
+  app_info: () => ({ version: "0.2.2", store: false, mobile: localStorage.getItem("dev.mobile") !== null, damaged: false }),
   get_catalog: () => [],
   sync_catalog: () => {
     if (offline()) throw "network";
