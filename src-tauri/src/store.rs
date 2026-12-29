@@ -459,6 +459,7 @@ mod tests {
         library.delete_download("42").unwrap(); // already gone
         assert!(library.downloads().unwrap().is_empty());
         assert_eq!(library.places().unwrap().len(), 1);
+        drop(library); // Windows does not delete an open file
         fs::remove_dir_all(dir).unwrap();
     }
 
@@ -470,6 +471,7 @@ mod tests {
         assert!(library.damaged);
         assert!(library.places().unwrap().is_empty());
         assert!(dir.join("bangla-library.damaged").exists());
+        drop(library); // Windows does not delete an open file
         fs::remove_dir_all(dir).unwrap();
     }
 }
