@@ -38,7 +38,7 @@ Read Rabindranath Tagore, Bankim Chandra Chattopadhyay, Sarat Chandra Chattopadh
 | Linux | [`.AppImage`, `.deb` or `.rpm`](https://github.com/abusayed0206/bangla-library/releases/latest) |
 | macOS 13.3 and later | [`.dmg`, for Apple Silicon (`aarch64`) or Intel (`x64`)](https://github.com/abusayed0206/bangla-library/releases/latest) |
 
-The Microsoft Store still has the older version 0.1 until Microsoft has approved the new one. The app is not on Google Play yet.
+The app is not on Google Play for everyone yet: it is in a closed test there.
 
 - **Windows** may say that it does not know the installer. Choose **More info**, then **Run anyway**.
 - **Mac:** try to open the app once. Then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
