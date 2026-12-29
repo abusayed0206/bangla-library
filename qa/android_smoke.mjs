@@ -34,6 +34,10 @@ async function until(what, seconds, check) {
 mkdirSync(out, { recursive: true });
 // A slow emulator shows "Pixel Launcher isn't responding" over the app
 adb("shell", "settings", "put", "global", "hide_error_dialogs", "1");
+// Android's WebView uses the fonts of Google Play services, and Android closes an app together with a service
+// it uses. On a fresh emulator Play services often restart. Only on an emulator: a real phone needs them.
+if (adb("get-serialno").toString().startsWith("emulator-"))
+  adb("shell", "pm", "disable-user", "--user", "0", "com.google.android.gms");
 adb("install", "-r", apk);
 adb("shell", "am", "start", "-W", "-n", `${APP}/.MainActivity`);
 
