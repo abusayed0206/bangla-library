@@ -1,12 +1,17 @@
 <p align="center">
-  <img src="src-tauri/icons/128x128@2x.png" alt="Bangla Library icon" width="128">
+  <img src="src-tauri/icons/128x128@2x.png" alt="" width="128">
 </p>
 
 <h1 align="center">Bangla Library (বাংলা লাইব্রেরি)</h1>
 
 <p align="center">
-  Read more than 650 classic Bangla books, online and offline.<br>
-  Free, with no ads, no account and no tracking.
+  More than 650 classic Bangla books to read for free, online and offline.<br>
+  No ads, no account, no tracking.
+</p>
+
+<p align="center">
+  <a href="https://bangla-library.sayed.app"><b>Read in your browser</b></a> ·
+  <a href="https://apps.microsoft.com/detail/9NJ4LPWFW5RR"><b>Get it for Windows</b></a>
 </p>
 
 <p align="center">
@@ -15,88 +20,57 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-f42a41" alt="Code licence: MIT"></a>
 </p>
 
-- **Read online:** [bangla-library.sayed.app](https://bangla-library.sayed.app)
-- **Privacy policy:** [PRIVACY.md](PRIVACY.md)
-- **Maintainer:** Sayed, [sayed.app](https://sayed.app)
-- **Help:** [hello@sayed.app](mailto:hello@sayed.app)
+<p align="center">
+  <img src="docs/images/library.webp" alt="The library on a computer: book covers, search, and the book you were reading" width="800">
+</p>
+
+Read Rabindranath Tagore, Bankim Chandra Chattopadhyay, Sarat Chandra Chattopadhyay and more than 270 other authors: novels, stories, poems, plays, travel and crime. Volunteers of [Bengali Wikisource](https://bn.wikisource.org) typed and proofread every book, and new ones arrive every month.
+
+**বাংলায়:** ৬৫০টির বেশি পুরোনো বাংলা বই পড়ুন বিনামূল্যে, ইন্টারনেট থাকুক বা না থাকুক। বিজ্ঞাপন, অ্যাকাউন্ট বা ট্র্যাকিং নেই। [এখনই ব্রাউজারে পড়ুন](https://bangla-library.sayed.app)।
 
 ## Get the app
 
-| Device | Download |
+| Device | How to get it |
 |---|---|
-| Windows 10 and 11 | <a href="https://apps.microsoft.com/detail/9NJ4LPWFW5RR"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="150" alt="Get it from Microsoft"></a><br>or the [installer (`.exe`)](https://github.com/abusayed0206/bangla-library/releases/latest) |
-| Android 7 and later | [APK](https://github.com/abusayed0206/bangla-library/releases/latest) |
-| Linux | [`.deb`, `.rpm` or `.AppImage`](https://github.com/abusayed0206/bangla-library/releases/latest) |
-| macOS 13.3 and later | [`.dmg` for Apple Silicon or Intel](https://github.com/abusayed0206/bangla-library/releases/latest) |
-| Google Play | Coming soon |
+| Any device | [Read in the browser](https://bangla-library.sayed.app), nothing to install |
+| Windows 10 and 11 | [Microsoft Store](https://apps.microsoft.com/detail/9NJ4LPWFW5RR) |
+| Android, Linux and macOS | Coming with version 0.2 |
 
-## Features
+Version 0.2 is a new app, with the design and features on this page. It is being tested now. The Microsoft Store has version 0.1 until then.
 
-- Scroll through a book, or turn one or two pages at a time, also in full screen
-- Nine Bangla fonts, any text size, and day, paper and night colours
-- Your place in every book, and bookmarks with names
-- Search in Bangla or English, and browse by type, decade and author
-- Opening lines, chapters and reading time before you start
-- Download one book or all of them and read without internet
-- Save a book as EPUB
-- New versions: the stores update the app. Everywhere else it tells you, and on Windows, macOS and the AppImage it also installs them
+## What you can do in version 0.2
 
-## Development
+- **Read your way.** Scroll, or turn one or two pages at a time. Choose from nine Bangla fonts, any text size, and day, paper or night colours.
+- **Pick up where you stopped.** The app remembers your place in every book, and you can name your bookmarks.
+- **Find a book.** Search in Bangla or English ("tagore" works), or browse by type, decade and author.
+- **Look before you start.** See the opening lines, the chapters and how long the book takes to read.
+- **Read without internet.** Download one book or the whole library, or save a book as an EPUB file for another reader.
 
-Tauri 2 (Rust) with plain TypeScript and Vite. You need Node.js 24, Rust 1.99, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
+<p align="center">
+  <img src="docs/images/two-pages.webp" alt="A book open at two pages in night colours" width="800">
+</p>
+<p align="center">
+  <img src="docs/images/phone-library.webp" alt="The library on a phone" width="240">
+  <img src="docs/images/phone-book.webp" alt="The first page of a book on a phone" width="240">
+  <img src="docs/images/phone-night.webp" alt="Reading at night on a phone" width="240">
+</p>
 
-```sh
-npm ci
-npm run dev          # the pages in a browser, with a stand-in for the Rust side
-npm run tauri dev    # the app
-npm test
-```
+## Questions
 
-| Folder | Content |
-|---|---|
-| `*.html`, `src/` | Pages, reader and styles |
-| `src-tauri/` | Downloads, places, bookmarks and settings |
-| `public/catalog.json` | The catalog shown before the first sync. `npm run catalog` gets the newest one |
-| `qa/` | Tests that use the finished app on each platform |
-| `scripts/` | Checks, and the Android project, which is generated and not committed |
-| `fastlane/`, `docs/listings/` | Store texts and checklists |
+**Is it legal and really free?** Yes. The books are in the public domain or under a free licence, and each book's page says which. The app costs nothing and shows no ads.
 
-The app ID is `app.sayed.banglalibrary`. The Microsoft Store package keeps its first ID, `abusayed.dev.BanglaLibrary`, because a published ID cannot change. On Windows the data folder is still `%APPDATA%\bangla-library`, so people who come from version 0.1 keep their books, places and bookmarks.
+**What does the app know about me?** Nothing leaves your device: not what you read, not your bookmarks. See the [privacy policy](PRIVACY.md).
 
-## Releasing
+**I found a typing mistake in a book.** The text comes from Bengali Wikisource, where anyone can correct it. The app gets the corrected book with a later monthly update.
 
-1. Set the same version in `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`, the matching `versionCode` in `src-tauri/tauri.android.conf.json` (1.2.3 is 1002003), and the day in `src/release.ts`. `node scripts/check-version.mjs` checks them.
-2. Run the **Release** workflow by hand on `main`. It builds and tries every package without publishing.
-3. Push a tag such as `v0.2.0`. The workflow prepares one draft release:
+**Something does not work, or I have an idea.** [Open an issue](https://github.com/abusayed0206/bangla-library/issues) or write to [hello@sayed.app](mailto:hello@sayed.app), in Bangla or English.
 
-| Platform | Files |
-|---|---|
-| Windows x64 | NSIS installer, `.msixbundle` for the Store |
-| Linux x64 and arm64 | `.deb`, `.rpm`, `.AppImage` |
-| macOS | one `.dmg` for Apple Silicon, one for Intel, and an `.app.tar.gz` of each for the updater |
-| Android | signed `.apk`, `.aab` for Google Play |
-| All | `latest.json` for the updater, `SHA256SUMS.txt` |
+## For developers
 
-4. Upload the `.msixbundle` in Partner Center and the `.aab` in Play Console. See [docs/listings](docs/listings/README.md).
+The app is open source. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run and change it. The books and their data come from [abusayed0206/wikisource](https://github.com/abusayed0206/wikisource), which has a free API that you can use too.
 
-### Updater
+## Credits and licence
 
-`TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` sign every package that the app may install by itself. The public half is in `src-tauri/tauri.conf.json`. Without the private key no installed app can ever update itself again, so keep a backup.
+Made by Sayed, [sayed.app](https://sayed.app). Thank you to the volunteers of Bengali Wikisource. This app is independent and not affiliated with the Wikimedia Foundation.
 
-### Android signing
-
-A tagged release needs five repository secrets, `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `PLAY_UPLOAD_KEYSTORE_BASE64` and `PLAY_UPLOAD_PASSWORD`, and the variable `ANDROID_CERT_SHA256`, the public fingerprint of the signing key. A run by hand works without them and makes an APK that is only for trying.
-
-In Play App Signing, provide your own app signing key **before the first open test or production release**. Otherwise people cannot switch between the Play version and the APK.
-
-### Opening the macOS app
-
-The app is not notarized by Apple. Try to open it once, then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
-
-## Source of the books
-
-The books and the catalog are made by [abusayed0206/wikisource](https://github.com/abusayed0206/wikisource) from [Bengali Wikisource](https://bn.wikisource.org), once a month. The app is independent and not affiliated with the Wikimedia Foundation.
-
-## Licence
-
-[MIT](LICENSE) for the code. See [NOTICE.md](NOTICE.md) for the books and fonts.
+The code is under the [MIT licence](LICENSE). [NOTICE.md](NOTICE.md) covers the books and fonts.
